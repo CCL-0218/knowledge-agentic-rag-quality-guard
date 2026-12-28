@@ -1,0 +1,70 @@
+import asyncio
+import logging
+from concurrent.futures import ThreadPoolExecutor
+from time import monotonic
+
+from sqlalchemy import select
+
+from .adapter import query
+from .db import Evaluation, Result, Session, now
+from .metrics import aggregate, retrieval_metrics
+
+log = logging.getLogger(__name__)
+executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="evaluation")
+
+
+def schedule(task_id):
+    executor.submit(run, task_id)
+
+
+def run(task_id):
+    try:
+        asyncio.run(execute(task_id))
+    except Exception:
+        log.exception("Evaluation %s stopped", task_id)
+        with Session.begin() as db:
+            task = db.get(Evaluation, task_id)
+            if task:
+                task.status = "failed"
+                task.completed_at = now()
+
+
+async def execute(task_id):
+    with Session.begin() as db:
+        task = db.get(Evaluation, task_id)
+        task.status = "running"
+        snap = task.snapshot
+    config = snap["connection"]
+    sem = asyncio.Semaphore(config["concurrency"])
+    rate_lock = asyncio.Lock()
+    next_start = 0.0
+
+    async def one(case):
+        nonlocal next_start
+        async with sem:
+            async with rate_lock:
+                await asyncio.sleep(max(0, next_start - monotonic()))
+                next_start = monotonic() + 1 / config["requests_per_second"]
+            body = {"kb_id": snap["dataset"]["kb_id"], "question": case["question"],
+                    "top_k": snap["parameters"]["top_k"], "rerank_enabled": snap["parameters"]["rerank_enabled"],
+                    "previous_question": case["previous_question"]}
+            try:
+                record = await asyncio.wait_for(query(config, body), timeout=config["timeout_seconds"])
+            except Exception as exc:
+                # Credentials and raw exception repr are never persisted.
+                error = "问答大脑请求超时" if isinstance(exc, TimeoutError) else str(exc) if isinstance(exc, ValueError) else "执行异常，请查看服务端日志"
+                record = {"request": body, "response": {"status": "timeout" if isinstance(exc, TimeoutError) else "error", "answer": "", "attempts": [], "citations": [], "latency_ms": None},
+                          "error": error, "source": config["mode"], "cited_chunk_ids": []}
+            record.update({"case": case, "metrics": retrieval_metrics(case, record["response"], body["top_k"])})
+            with Session.begin() as db:
+                db.add(Result(evaluation_id=task_id, case_id=case["id"], payload=record))
+                task = db.get(Evaluation, task_id)
+                task.progress += 1
+
+    await asyncio.gather(*(one(c) for c in snap["cases"]))
+    with Session.begin() as db:
+        rows = db.scalars(select(Result).where(Result.evaluation_id == task_id).order_by(Result.case_id)).all()
+        task = db.get(Evaluation, task_id)
+        task.summary = aggregate([r.payload for r in rows])
+        task.status = "completed_with_errors" if task.summary["fault_count"] else "completed"
+        task.completed_at = now()

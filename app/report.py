@@ -1,0 +1,73 @@
+import io
+import json
+import zipfile
+
+from docx import Document
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt
+
+
+def docx_report(report):
+    d = Document()
+    section = d.sections[0]
+    section.top_margin = section.bottom_margin = section.left_margin = section.right_margin = Inches(0.8)
+    for name in ("Normal", "Title", "Heading 1", "Heading 2"):
+        style = d.styles[name]
+        style.font.name = "Times New Roman"
+        style.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), "SimSun")
+        style.font.color.rgb = __import__("docx").shared.RGBColor(0, 0, 0)
+    d.styles["Normal"].font.size = Pt(11)
+    d.styles["Normal"].paragraph_format.space_after = Pt(5)
+    d.styles["Title"].font.size = Pt(18)
+    for border in d.styles["Title"].element.xpath("./w:pPr/w:pBdr/w:bottom"):
+        border.set(qn("w:val"), "nil")
+    d.add_heading("质量卫士 · 检索质量评估报告", 0)
+    d.add_paragraph(f"任务 #{report['id']}    状态：{report['status']}    创建时间：{report['created_at']} UTC")
+    snap, summary = report["snapshot"], report["summary"]
+    d.add_paragraph("本报告为 Release 1：仅计算检索指标，Faithfulness 与 Relevancy 尚未启用，不计零分；本次结果不构成上线门禁结论。")
+    if snap["connection"]["mode"] == "fixture":
+        d.add_paragraph("数据来源：第二组离线教学回放（local / extract），仅用于开发验证，不代表线上模型质量。")
+    d.add_heading("数据与参数快照", 1)
+    for key, value in {"数据集": snap["dataset"]["name"], "数据集快照": snap["dataset_version"], "语料版本": snap["dataset"]["corpus_revision"], "样例数": len(snap["cases"]), **snap["parameters"]}.items():
+        d.add_paragraph(f"{key}：{value}")
+    d.add_heading("指标口径与结果", 1)
+    d.add_paragraph("首轮 attempts[0].retrieved 按 rank 排序，以 (doc_id, chunk_id) 去重后取前 K 条。Recall 分母为金标数，Precision 分母固定为 K。拒答题与故障不进入正向检索均值。补查、最终引用与检索指标分开记录。")
+    table = d.add_table(rows=1, cols=3)
+    table.style = "Table Grid"
+    for c, text in zip(table.rows[0].cells, ("分组", "Recall@k", "Precision@k")):
+        c.text = text
+    def fmt(v):
+        return "不适用 / 未启用" if v is None else f"{v:.4f}"
+    for name, values in [("总体", summary), *summary.get("scenarios", {}).items()]:
+        cells = table.add_row().cells
+        cells[0].text, cells[1].text, cells[2].text = name, fmt(values.get("recall")), fmt(values.get("precision"))
+    d.add_paragraph(f"有效检索评分样例：{summary.get('scored_count', 0)}；故障：{summary.get('fault_count', 0)}；完成结果：{report['progress']}/{len(snap['cases'])}。")
+    d.add_heading("坏例与改进方向", 1)
+    bad = [r for r in report["results"] if r["response"]["status"] not in ("answered", "refused")
+           or (r["case"]["expected_refusal"] != (r["response"]["status"] == "refused"))
+           or (r["metrics"]["recall"] is not None and r["metrics"]["recall"] < 1)]
+    d.add_paragraph(f"共 {len(bad)} 条需复核。召回缺失应核对金标、改写与召回；证据充分但回答错误需在下一迭代结合独立裁判分析。")
+    for item in bad:
+        d.add_paragraph(f"{item['case'].get('external_id') or item['case']['id']}：{item['case']['question']}；状态 {item['response']['status']}；Recall {fmt(item['metrics']['recall'])}")
+    d.add_heading("逐条结果", 1)
+    for item in report["results"]:
+        case, response, metrics = item["case"], item["response"], item["metrics"]
+        d.add_heading(f"{case.get('external_id') or case['id']} · {case['question']}", 2)
+        for label, value in [("场景", case["scenario"]), ("标准答案", case["ground_truth"]), ("实际回答", response["answer"] or "无"),
+                             ("状态", response["status"]), ("Recall@k", fmt(metrics["recall"])), ("Precision@k", fmt(metrics["precision"])),
+                             ("命中证据", json.dumps(metrics["hits"], ensure_ascii=False)), ("缺失证据", json.dumps(metrics["misses"], ensure_ascii=False))]:
+            d.add_paragraph(f"{label}：{value}")
+        if item.get("error"):
+            d.add_paragraph("错误：" + item["error"])
+    d.core_properties.created = __import__("datetime").datetime(2000, 1, 1)
+    d.core_properties.modified = __import__("datetime").datetime(2000, 1, 1)
+    buf = io.BytesIO()
+    d.save(buf)
+    # Fixed zip timestamps make repeated exports byte-for-byte stable.
+    output = io.BytesIO()
+    with zipfile.ZipFile(buf) as src, zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as dst:
+        for name in sorted(src.namelist()):
+            entry = zipfile.ZipInfo(name, date_time=(2000, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            dst.writestr(entry, src.read(name))
+    return output.getvalue()
