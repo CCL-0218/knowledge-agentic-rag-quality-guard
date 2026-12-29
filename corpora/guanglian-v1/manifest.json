@@ -1,0 +1,153 @@
+{
+  "id": "guanglian-v1",
+  "name": "广联智造 · files.rar 验收语料 v1",
+  "source_archive": "files.rar",
+  "archive_sha256": "7875c056a49910d05a3c92f6341ca4191c61fb0bd39dc103dfc54043dcdc3afd",
+  "documents": [
+    {
+      "source_id": "GL-PRD-2024-017",
+      "filename": "GTE-3000系列产品技术手册.md",
+      "version": "V3.2",
+      "sha256": "ed036dd806065fee4ad21f62d34b88d8450836388173d0dc7c4afd4347c0ec8a",
+      "text_sha256": "ed036dd806065fee4ad21f62d34b88d8450836388173d0dc7c4afd4347c0ec8a",
+      "text_file": "texts/GL-PRD-2024-017.txt",
+      "upload_filename": "GTE-3000系列产品技术手册.md",
+      "characters": 3787,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GTE-FAULT-LOOKUP",
+      "filename": "GTE系列故障代码速查表.xlsx",
+      "version": "source-file-v1",
+      "sha256": "181e11ad8efae32600db5949d569c36b82485877f65631ca012bbed49bdf9897",
+      "text_sha256": "b15820aafeecc238b71459d44b86be72db2ce15958aaf5411ffc6fca9d78e316",
+      "text_file": "texts/GTE-FAULT-LOOKUP.txt",
+      "upload_filename": "GTE系列故障代码速查表.md",
+      "characters": 2234,
+      "page_count": null,
+      "sheet_names": [
+        "故障代码",
+        "指示灯状态"
+      ]
+    },
+    {
+      "source_id": "GL-OPS-2024-009",
+      "filename": "GTE系列现场安装与维护作业指导书.docx",
+      "version": "V2.6",
+      "sha256": "d8aacfebcb78b190b3256f6f07564e0641ea9947d4747423f0578a47e3083a73",
+      "text_sha256": "ca2055f754a98aefd45f4df73690b7b84e90cc071399df193e4171fe7ee88385",
+      "text_file": "texts/GL-OPS-2024-009.txt",
+      "upload_filename": "GTE系列现场安装与维护作业指导书.docx",
+      "characters": 1794,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-SEC-2024-003",
+      "filename": "信息安全与数据保护管理规范.md",
+      "version": "V2.8",
+      "sha256": "744f883fa4cc5f88edf81f7f5249d60635d3879fbc2a89cc508b2f3ba51f8f4b",
+      "text_sha256": "744f883fa4cc5f88edf81f7f5249d60635d3879fbc2a89cc508b2f3ba51f8f4b",
+      "text_file": "texts/GL-SEC-2024-003.txt",
+      "upload_filename": "信息安全与数据保护管理规范.md",
+      "characters": 2752,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-HR-2024-001",
+      "filename": "员工手册.md",
+      "version": "V4.1",
+      "sha256": "58b0b153db5e21ae4ad6f37650573f7363fdb0acbe1737e397a9af4e6880aa6e",
+      "text_sha256": "58b0b153db5e21ae4ad6f37650573f7363fdb0acbe1737e397a9af4e6880aa6e",
+      "text_file": "texts/GL-HR-2024-001.txt",
+      "upload_filename": "员工手册.md",
+      "characters": 2753,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-SVC-2024-002",
+      "filename": "售后服务政策与质量保证条款.pdf",
+      "version": "V4.2",
+      "sha256": "6cf72b897f0f537088d92750f329ad1a3e41026b1be9ad1fd8bb74c87a4fe521",
+      "text_sha256": "12b44e5250a4c2924cb524e5c00bf4da4b68d9644db464ae03391283dd331ea9",
+      "text_file": "texts/GL-SVC-2024-002.txt",
+      "upload_filename": "售后服务政策与质量保证条款.pdf",
+      "characters": 1826,
+      "page_count": 3,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-PRD-2024-023",
+      "filename": "固件升级与版本发布说明.txt",
+      "version": "V1.8",
+      "sha256": "be7b281174c4546d6c50d2557e8db27f6783510d19cd0e0e9a0a305ce65e961f",
+      "text_sha256": "be7b281174c4546d6c50d2557e8db27f6783510d19cd0e0e9a0a305ce65e961f",
+      "text_file": "texts/GL-PRD-2024-023.txt",
+      "upload_filename": "固件升级与版本发布说明.txt",
+      "characters": 2135,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-SVC-2024-018",
+      "filename": "备件供应与退换货说明.txt",
+      "version": "V3.1",
+      "sha256": "812ef0af866c34a56cd090b4a94df76750ffbb75537eeb40126de50a87fd8ade",
+      "text_sha256": "812ef0af866c34a56cd090b4a94df76750ffbb75537eeb40126de50a87fd8ade",
+      "text_file": "texts/GL-SVC-2024-018.txt",
+      "upload_filename": "备件供应与退换货说明.txt",
+      "characters": 2313,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-SVC-2024-011",
+      "filename": "客户常见问题解答.md",
+      "version": "V5.0",
+      "sha256": "aca20ede479b9e47e43401b15284edea7dcd3d0914a980e01a06d69e84aabb6a",
+      "text_sha256": "aca20ede479b9e47e43401b15284edea7dcd3d0914a980e01a06d69e84aabb6a",
+      "text_file": "texts/GL-SVC-2024-011.txt",
+      "upload_filename": "客户常见问题解答.md",
+      "characters": 3264,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-FIN-2024-004",
+      "filename": "差旅与费用报销管理制度.docx",
+      "version": "V3.5",
+      "sha256": "e40cd747b628c183fe642a2bd5621aa7d80f98585817cab6bed05d2e130e0d6e",
+      "text_sha256": "e0d939c0de3b314a3f0dd5b60fe6878c27df269256450be5f7c4100b4cc7cc25",
+      "text_file": "texts/GL-FIN-2024-004.txt",
+      "upload_filename": "差旅与费用报销管理制度.docx",
+      "characters": 1511,
+      "page_count": null,
+      "sheet_names": []
+    },
+    {
+      "source_id": "GL-HR-2024-006",
+      "filename": "考勤与请假管理办法.txt",
+      "version": "V2.3",
+      "sha256": "e46cf62c51a974ece830de1ad566da92d6bbc3c2bd07f3a01d96bee19481369d",
+      "text_sha256": "e46cf62c51a974ece830de1ad566da92d6bbc3c2bd07f3a01d96bee19481369d",
+      "text_file": "texts/GL-HR-2024-006.txt",
+      "upload_filename": "考勤与请假管理办法.txt",
+      "characters": 2508,
+      "page_count": null,
+      "sheet_names": []
+    }
+  ],
+  "excluded_images": 5,
+  "case_count": 64,
+  "scenarios": {
+    "positive": 40,
+    "multihop": 12,
+    "refusal": 6,
+    "coreference": 6
+  },
+  "reference_status": "source_only",
+  "note": "原文证据已定位，第一组实际文档/子块 UUID 尚未对齐；禁止以原文定位编号计算检索指标。"
+}

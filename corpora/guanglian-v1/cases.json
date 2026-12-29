@@ -1,0 +1,1814 @@
+[
+  {
+    "external_id": "GL001",
+    "question": "GTE-3000S 最多支持多少个采集点位？",
+    "ground_truth": "5000 个。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-39c62c0cb02070f9",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第4节 协议支持与点位上限",
+        "quote": "一台 GTE-3000 最多可配置 2000 个采集点位，GTE-3000S 为 5000 个，GTE-3000Pro 为 20000 个。",
+        "start_offset": 1989,
+        "end_offset": 2059
+      }
+    ]
+  },
+  {
+    "external_id": "GL002",
+    "question": "GTE-3000Pro 支持的推理模型格式和文件大小上限是什么？",
+    "ground_truth": "ONNX 格式，文件不超过 200MB。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-2cafeca65c3719c2",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第6节 边缘计算",
+        "quote": "模型推理支持 ONNX 格式，模型文件不超过 200MB。",
+        "start_offset": 2699,
+        "end_offset": 2728
+      }
+    ]
+  },
+  {
+    "external_id": "GL003",
+    "question": "GTE-3000 系列输入电压范围和标配电源是多少？",
+    "ground_truth": "DC 9V 至 36V，标配 24V 电源适配器。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-1e26173439518b15",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第2节 环境参数表",
+        "quote": "输入电压 | DC 9V ~ 36V，标配 24V 电源适配器",
+        "start_offset": 867,
+        "end_offset": 898
+      }
+    ]
+  },
+  {
+    "external_id": "GL004",
+    "question": "GTE 系列采集周期最小和最大分别是多少？",
+    "ground_truth": "最小 100ms，最大 3600s。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-861fa20b1ba1fdc9",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第5节 采集与上报机制",
+        "quote": "采集周期最小 100ms，最大 3600s。",
+        "start_offset": 2158,
+        "end_offset": 2180
+      }
+    ]
+  },
+  {
+    "external_id": "GL005",
+    "question": "GTE-3000Pro 断网缓存容量是多少？",
+    "ground_truth": "500 万条。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-958e238d8869347f",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第5节 断网缓存与补传",
+        "quote": "断网时数据进入本地缓存，GTE-3000 缓存容量为 10 万条，GTE-3000S 为 50 万条，GTE-3000Pro 为 500 万条。网络恢复后按时间顺序补传，补传速率默认限制为 200 条/秒，避免瞬间冲垮上层系统。缓存写满后按先进先出丢弃最旧的数据。",
+        "start_offset": 2379,
+        "end_offset": 2511
+      }
+    ]
+  },
+  {
+    "external_id": "GL006",
+    "question": "GTE 系列网络恢复后的默认补传速率是多少？",
+    "ground_truth": "默认限制为每秒 200 条。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-958e238d8869347f",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第5节 断网缓存与补传",
+        "quote": "断网时数据进入本地缓存，GTE-3000 缓存容量为 10 万条，GTE-3000S 为 50 万条，GTE-3000Pro 为 500 万条。网络恢复后按时间顺序补传，补传速率默认限制为 200 条/秒，避免瞬间冲垮上层系统。缓存写满后按先进先出丢弃最旧的数据。",
+        "start_offset": 2379,
+        "end_offset": 2511
+      }
+    ]
+  },
+  {
+    "external_id": "GL007",
+    "question": "研发岗位试用期工资为转正工资的多少？",
+    "ground_truth": "90%。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-36b8398c2ffe58fe",
+        "source_id": "GL-HR-2024-001",
+        "source_file": "员工手册.md",
+        "source_version": "V4.1",
+        "location": "第七条 试用期工资",
+        "quote": "第七条 试用期工资为转正工资的 80%，且不低于公司所在地最低工资标准。研发岗位试用期工资为转正工资的 90%。",
+        "start_offset": 546,
+        "end_offset": 602
+      }
+    ]
+  },
+  {
+    "external_id": "GL008",
+    "question": "正式员工离职应提前多久、以什么形式通知？",
+    "ground_truth": "提前 30 日，以书面形式通知。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-7cf74c5743725da1",
+        "source_id": "GL-HR-2024-001",
+        "source_file": "员工手册.md",
+        "source_version": "V4.1",
+        "location": "第九条 离职通知",
+        "quote": "第九条 试用期内员工离职提前 3 日以书面形式通知；正式员工离职提前 30 日以书面形式通知。",
+        "start_offset": 723,
+        "end_offset": 770
+      }
+    ]
+  },
+  {
+    "external_id": "GL009",
+    "question": "客户现场连续驻场满五个工作日的补贴标准是多少？",
+    "ground_truth": "每日 150 元。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-08ba37f0fb708f46",
+        "source_id": "GL-HR-2024-001",
+        "source_file": "员工手册.md",
+        "source_version": "V4.1",
+        "location": "第十七条 补贴项目",
+        "quote": "现场驻场补贴：客户现场连续驻场满 5 个工作日的，每日 150 元",
+        "start_offset": 1457,
+        "end_offset": 1490
+      }
+    ]
+  },
+  {
+    "external_id": "GL010",
+    "question": "弹性工作岗位的核心工作时间是什么？",
+    "ground_truth": "10:00 至 16:00，此时段不得擅自离岗。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-ed6ed199e3b64130",
+        "source_id": "GL-HR-2024-001",
+        "source_file": "员工手册.md",
+        "source_version": "V4.1",
+        "location": "第十二条 弹性工作",
+        "quote": "第十二条 弹性工作：研发、设计、产品岗位可申请弹性上下班，上班时间在 8:30 至 10:00 之间自行选择，当日工作满 8 小时即可。核心工作时间为 10:00 至 16:00，此时段内不得擅自离岗。",
+        "start_offset": 922,
+        "end_offset": 1023
+      }
+    ]
+  },
+  {
+    "external_id": "GL011",
+    "question": "按照这份考勤办法，男员工陪产假有多少天、须在何时休完？",
+    "ground_truth": "15 天，须在配偶生育之日起 3 个月内休完。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-fc644499808e166d",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第十三条 产假与陪产假",
+        "quote": "男员工享受陪产假 15 天，须在配偶生育之日起 3 个月内休完。",
+        "start_offset": 1291,
+        "end_offset": 1323
+      }
+    ]
+  },
+  {
+    "external_id": "GL012",
+    "question": "累计工作满二十年的员工，法定年休假是多少天？",
+    "ground_truth": "15 天。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-07804975ee63892a",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第八条 法定年休假",
+        "quote": "员工累计工作满 1 年不满 10 年的，年休假 5 天；满 10 年不满 20 年的，年休假 10 天；满 20 年的，年休假 15 天。",
+        "start_offset": 657,
+        "end_offset": 726
+      }
+    ]
+  },
+  {
+    "external_id": "GL013",
+    "question": "公司司龄满三年的福利年假多少天，能否跨年结转？",
+    "ground_truth": "额外增加 4 天，当年有效，不能跨年结转。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-fe1c68b8686ccc08",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第九条 公司福利年假",
+        "quote": "在本公司司龄满 1 年的，额外增加福利年假 2 天；司龄满 3 年增加 4 天；司龄满 5 年增加 6 天。福利年假与法定年休假合并使用，当年有效，不跨年结转，也不折算工资。",
+        "start_offset": 774,
+        "end_offset": 861
+      }
+    ]
+  },
+  {
+    "external_id": "GL014",
+    "question": "当月第四次漏打卡，按什么情况处理？",
+    "ground_truth": "从第 4 次起，每次按迟到处理。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-12a146d559876f08",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第二条 补卡",
+        "quote": "第二条 每日打卡两次：上班一次，下班一次。漏打卡当月不超过 3 次的，由本人在 OA 提交补卡申请，主管审批后不计异常；超过 3 次的，从第 4 次起每次按迟到处理。",
+        "start_offset": 152,
+        "end_offset": 235
+      }
+    ]
+  },
+  {
+    "external_id": "GL015",
+    "question": "年休假原则上需要提前几个工作日申请？",
+    "ground_truth": "提前 5 个工作日，并避开生产高峰与项目关键节点。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-fdf63deb84e7e427",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第十九条 年休假申请",
+        "quote": "第十九条 年休假原则上须提前 5 个工作日申请，避开生产高峰期与项目关键节点。同一部门同期休假人数不超过部门人数的 30%。",
+        "start_offset": 1848,
+        "end_offset": 1910
+      }
+    ]
+  },
+  {
+    "external_id": "GL016",
+    "question": "普通费用应在发生后多久提交报销？跨年费用截止到何时？",
+    "ground_truth": "费用发生后 30 日内；跨年费用须在次年 1 月 15 日前提交。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-4e7487fd30e0e4e7",
+        "source_id": "GL-FIN-2024-004",
+        "source_file": "差旅与费用报销管理制度.docx",
+        "source_version": "V3.5",
+        "location": "第八条 报销时限",
+        "quote": "第八条 报销时限：费用发生后 30 日内提交报销单，跨年度费用最迟在次年 1 月 15 日前提交，逾期不予受理。",
+        "start_offset": 1006,
+        "end_offset": 1062
+      }
+    ]
+  },
+  {
+    "external_id": "GL017",
+    "question": "一笔六千元的报销由谁审批？",
+    "ground_truth": "总经理。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-ac3d5803d187830a",
+        "source_id": "GL-FIN-2024-004",
+        "source_file": "差旅与费用报销管理制度.docx",
+        "source_version": "V3.5",
+        "location": "第十条 报销审批权限表",
+        "quote": "5000 元至 30000 元 | 总经理",
+        "start_offset": 1209,
+        "end_offset": 1230
+      }
+    ]
+  },
+  {
+    "external_id": "GL018",
+    "question": "普通员工在北上广深的每晚住宿报销标准是多少？",
+    "ground_truth": "每人每晚 500 元，含税。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-c8c754bd555889db",
+        "source_id": "GL-FIN-2024-004",
+        "source_file": "差旅与费用报销管理制度.docx",
+        "source_version": "V3.5",
+        "location": "第六条 住宿标准表；含列标题",
+        "quote": "第六条 住宿标准（每人每晚，含税）：\n城市类别 | 普通员工 | 经理/主管 | 总监及以上\n一类城市（北上广深） | 500 元 | 700 元 | 1000 元",
+        "start_offset": 559,
+        "end_offset": 641
+      }
+    ]
+  },
+  {
+    "external_id": "GL019",
+    "question": "出差预借款最多可占预计费用多少，何时核销？",
+    "ground_truth": "不超过预计费用的 80%，出差结束后 10 个工作日内核销。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-59e727a023013a04",
+        "source_id": "GL-FIN-2024-004",
+        "source_file": "差旅与费用报销管理制度.docx",
+        "source_version": "V3.5",
+        "location": "第十二条 出差借款",
+        "quote": "第十二条 借款管理：单笔预借款不超过预计费用的 80%，出差结束后 10 个工作日内核销。前次借款未核销的，不得再次借款。",
+        "start_offset": 1319,
+        "end_offset": 1380
+      }
+    ]
+  },
+  {
+    "external_id": "GL020",
+    "question": "报销固定付款日是哪两天，纳入本期付款需要提前多久完成审核？",
+    "ground_truth": "每月 10 日和 25 日；在付款日前 3 个工作日完成财务审核。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-4e37b3db4d89367d",
+        "source_id": "GL-FIN-2024-004",
+        "source_file": "差旅与费用报销管理制度.docx",
+        "source_version": "V3.5",
+        "location": "第十一条 付款周期",
+        "quote": "第十一条 付款周期：每月 10 日、25 日为固定付款日。报销单在付款日前 3 个工作日完成财务审核的，纳入本期付款，否则顺延至下一期。",
+        "start_offset": 1250,
+        "end_offset": 1318
+      }
+    ]
+  },
+  {
+    "external_id": "GL021",
+    "question": "固件签名私钥在该公司的信息资产分级中属于哪一级？",
+    "ground_truth": "绝密。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-357052980ee41d72",
+        "source_id": "GL-SEC-2024-003",
+        "source_file": "信息安全与数据保护管理规范.md",
+        "source_version": "V2.8",
+        "location": "第四条 信息资产分级",
+        "quote": "**绝密**：核心源代码、固件签名私钥、未公开的产品设计图纸、并购与融资材料。仅限授权名单内人员访问，访问全程留痕。",
+        "start_offset": 352,
+        "end_offset": 410
+      }
+    ]
+  },
+  {
+    "external_id": "GL022",
+    "question": "公司信息系统密码最少多长、多久更换一次？",
+    "ground_truth": "不少于 12 位，每 90 天强制更换。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-893b035f535e3961",
+        "source_id": "GL-SEC-2024-003",
+        "source_file": "信息安全与数据保护管理规范.md",
+        "source_version": "V2.8",
+        "location": "第八条 密码要求",
+        "quote": "第八条 密码要求：长度不少于 12 位，包含大写字母、小写字母、数字、特殊字符四类中的至少三类，不得使用姓名、生日、工号、连续字符。密码每 90 天强制更换，新密码不得与前 5 次重复。",
+        "start_offset": 751,
+        "end_offset": 844
+      }
+    ]
+  },
+  {
+    "external_id": "GL023",
+    "question": "核心业务系统的备份频率和最短保留期是什么？",
+    "ground_truth": "每日增量、每周全量，异地保存，保留不少于 6 个月。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-9d582eadd53e03eb",
+        "source_id": "GL-SEC-2024-003",
+        "source_file": "信息安全与数据保护管理规范.md",
+        "source_version": "V2.8",
+        "location": "第十九条 数据备份",
+        "quote": "第十九条 数据备份：核心业务系统每日增量备份、每周全量备份，备份数据异地保存，保留期不少于 6 个月。信息技术部每半年做一次恢复演练，验证备份可用性。",
+        "start_offset": 1577,
+        "end_offset": 1652
+      }
+    ]
+  },
+  {
+    "external_id": "GL024",
+    "question": "发现账号异常登录后应在多久内报告哪个部门？",
+    "ground_truth": "1 小时内报告信息技术部。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-a17ae99752a4397a",
+        "source_id": "GL-SEC-2024-003",
+        "source_file": "信息安全与数据保护管理规范.md",
+        "source_version": "V2.8",
+        "location": "第三十条 安全事件报告",
+        "quote": "第三十条 发现以下情形应在 1 小时内报告信息技术部：账号异常登录、终端感染病毒或勒索软件、机密文件外泄、设备或存储介质丢失、收到可疑钓鱼邮件并已点击。",
+        "start_offset": 2300,
+        "end_offset": 2376
+      }
+    ]
+  },
+  {
+    "external_id": "GL025",
+    "question": "GTE-3000S 整机默认质保多长，从哪个日期计算？",
+    "ground_truth": "自出厂之日起 24 个月，以设备铭牌标注的出厂日期为准。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-62d87907e21155b5",
+        "source_id": "GL-SVC-2024-002",
+        "source_file": "售后服务政策与质量保证条款.pdf",
+        "source_version": "V4.2",
+        "location": "第1页 第二条第一项",
+        "quote": "GTE-3000、GTE-3000S、GTE-3000Pro 整机质量保证期为自出厂\n之日起 24 个月。质保期以设备铭牌标注的出厂日期为准。",
+        "start_offset": 192,
+        "end_offset": 263
+      }
+    ]
+  },
+  {
+    "external_id": "GL026",
+    "question": "电源适配器和天线等配件保修多长？",
+    "ground_truth": "12 个月。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-7168a8b3114fda1e",
+        "source_id": "GL-SVC-2024-002",
+        "source_file": "售后服务政策与质量保证条款.pdf",
+        "source_version": "V4.2",
+        "location": "第1页 第二条第三项",
+        "quote": "电源适配器、天线、端子、导轨卡扣等配件的保修期为 12 个月。",
+        "start_offset": 302,
+        "end_offset": 333
+      }
+    ]
+  },
+  {
+    "external_id": "GL027",
+    "question": "质保期内同一故障两次维修仍未解决，能否换货？剩余质保不足三个月怎么办？",
+    "ground_truth": "可申请换货；新设备按原剩余质保计算，不足 3 个月按 3 个月计。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-3b78c215dcf71bc8",
+        "source_id": "GL-SVC-2024-002",
+        "source_file": "售后服务政策与质量保证条款.pdf",
+        "source_version": "V4.2",
+        "location": "第1页 第二条第五项",
+        "quote": "质保期内经两次维修仍未解决同一故障的，客户可申请换货，换\n新设备的质保期按原设备剩余质保期计算，剩余不足 3 个月的按 3 个\n月计。",
+        "start_offset": 399,
+        "end_offset": 466
+      }
+    ]
+  },
+  {
+    "external_id": "GL028",
+    "question": "资料中的 GTE-3000S 主板含税参考价格是多少？",
+    "ground_truth": "1860 元，为资料中的参考价。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-12bf837f17c3deb6",
+        "source_id": "GL-SVC-2024-018",
+        "source_file": "备件供应与退换货说明.txt",
+        "source_version": "V3.1",
+        "location": "第二节 备件参考价格表；含税单位元",
+        "quote": "GTE-3000S 主板                   1860",
+        "start_offset": 231,
+        "end_offset": 266
+      }
+    ]
+  },
+  {
+    "external_id": "GL029",
+    "question": "常备备件在付款后多久发货？",
+    "ground_truth": "付款后 2 个工作日内。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-1fbe13dae1b40391",
+        "source_id": "GL-SVC-2024-018",
+        "source_file": "备件供应与退换货说明.txt",
+        "source_version": "V3.1",
+        "location": "第三节 备件供应周期",
+        "quote": "常备备件：付款后 2 个工作日内发货。",
+        "start_offset": 622,
+        "end_offset": 641
+      }
+    ]
+  },
+  {
+    "external_id": "GL030",
+    "question": "单独购买的备件保修多久，从何时起算？",
+    "ground_truth": "自签收之日起 6 个月。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-06cca618b83ec247",
+        "source_id": "GL-SVC-2024-018",
+        "source_file": "备件供应与退换货说明.txt",
+        "source_version": "V3.1",
+        "location": "第八节 备件质保问答",
+        "quote": "单独购买的备件自签收之日起保修 6 个月，随整机维修更换的备件跟随整机剩余质保期，剩余不足 3 个月的按 3 个月计。",
+        "start_offset": 2253,
+        "end_offset": 2312
+      }
+    ]
+  },
+  {
+    "external_id": "GL031",
+    "question": "固件从 2.x 升到 3.x 能直接跳版吗？应经过哪些版本？",
+    "ground_truth": "不能直接升级；先升到 2.9.20 过渡版本，再升 3.0.0。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-3df50a9d331a1898",
+        "source_id": "GL-PRD-2024-023",
+        "source_file": "固件升级与版本发布说明.txt",
+        "source_version": "V1.8",
+        "location": "第一节 固件升级路径",
+        "quote": "主版本号不同的固件不能直接升级，例如 2.x 升 3.x 必须先升到 2.9.20 过渡版本，再升 3.0.0，跳版升级会导致配置文件无法解析，设备启动后点位全部丢失。",
+        "start_offset": 226,
+        "end_offset": 310
+      }
+    ]
+  },
+  {
+    "external_id": "GL032",
+    "question": "该固件说明在发布时推荐生产使用的稳定版是哪一个？",
+    "ground_truth": "3.2.14-r5；这是所给资料发布时的推荐，不代表现在的最新版本。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-00c9ad86824bc02f",
+        "source_id": "GL-PRD-2024-023",
+        "source_file": "固件升级与版本发布说明.txt",
+        "source_version": "V1.8",
+        "location": "第二节 资料发布时的在维版本",
+        "quote": "3.2.14-r5   稳定版，2024 年 9 月发布，推荐生产环境使用",
+        "start_offset": 322,
+        "end_offset": 359
+      }
+    ]
+  },
+  {
+    "external_id": "GL033",
+    "question": "固件 3.3.6-r2 功能版新增了哪两项说明中的功能？",
+    "ground_truth": "5G 双卡双待和 MQTT 5.0 支持。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-a29fe20601c0e99e",
+        "source_id": "GL-PRD-2024-023",
+        "source_file": "固件升级与版本发布说明.txt",
+        "source_version": "V1.8",
+        "location": "第二节 功能版说明",
+        "quote": "3.3.6-r2    功能版，2024 年 12 月发布，新增 5G 双卡双待和 MQTT 5.0 支持",
+        "start_offset": 360,
+        "end_offset": 413
+      }
+    ]
+  },
+  {
+    "external_id": "GL034",
+    "question": "现场安装 PE 接地电阻应不大于多少？",
+    "ground_truth": "不大于 4Ω。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-69c519806ce49a78",
+        "source_id": "GL-OPS-2024-009",
+        "source_file": "GTE系列现场安装与维护作业指导书.docx",
+        "source_version": "V2.6",
+        "location": "第2节 安装步骤第3步",
+        "quote": "PE 必须接柜体接地排，接地电阻不大于 4Ω。",
+        "start_offset": 572,
+        "end_offset": 595
+      }
+    ]
+  },
+  {
+    "external_id": "GL035",
+    "question": "无线型号安装前，4G/5G 信号强度应达到什么要求？",
+    "ground_truth": "不低于 -95dBm。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-e08a8756773368d4",
+        "source_id": "GL-OPS-2024-009",
+        "source_file": "GTE系列现场安装与维护作业指导书.docx",
+        "source_version": "V2.6",
+        "location": "第1节 作业前准备",
+        "quote": "4G/5G 接入需确认现场信号强度不低于 -95dBm。",
+        "start_offset": 217,
+        "end_offset": 245
+      }
+    ]
+  },
+  {
+    "external_id": "GL036",
+    "question": "安装验收时，端子处实测供电电压合格范围是多少？",
+    "ground_truth": "22V 至 26V，使用万用表测量。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-2faa27b327fd6dfc",
+        "source_id": "GL-OPS-2024-009",
+        "source_file": "GTE系列现场安装与维护作业指导书.docx",
+        "source_version": "V2.6",
+        "location": "第3节 调试与验收标准表",
+        "quote": "供电电压 | 端子处实测 22V 至 26V | 万用表测量",
+        "start_offset": 1013,
+        "end_offset": 1043
+      }
+    ]
+  },
+  {
+    "external_id": "GL037",
+    "question": "ERR-3011 的名称及触发条件是什么？",
+    "ground_truth": "RS485 通信超时；同一从站连续 5 个采集周期无响应。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-34acd772868925b9",
+        "source_id": "GTE-FAULT-LOOKUP",
+        "source_file": "GTE系列故障代码速查表.xlsx",
+        "source_version": "source-file-v1",
+        "location": "工作表 故障代码；ERR-3011 行",
+        "quote": "ERR-3011 | RS485 通信超时 | 警告 | 同一从站连续 5 个采集周期无响应",
+        "start_offset": 429,
+        "end_offset": 475
+      }
+    ]
+  },
+  {
+    "external_id": "GL038",
+    "question": "排查 ERR-6008 时，应检查设备系统时间偏差是否超过多少？",
+    "ground_truth": "5 分钟，同时检查证书有效期与 CA 链。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-1932087c304b6265",
+        "source_id": "GTE-FAULT-LOOKUP",
+        "source_file": "GTE系列故障代码速查表.xlsx",
+        "source_version": "source-file-v1",
+        "location": "工作表 故障代码；ERR-6008 行",
+        "quote": "ERR-6008 | TLS 握手失败 | 严重 | 证书校验不通过或时间不同步 | 检查证书有效期与 CA 链，核对设备系统时间偏差是否超过 5 分钟",
+        "start_offset": 1158,
+        "end_offset": 1234
+      }
+    ]
+  },
+  {
+    "external_id": "GL039",
+    "question": "GTE-3000Pro 及定制配置的一般交货周期是多少？",
+    "ground_truth": "15 个工作日；超过 100 台的批量订单另行确认。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-ca008d51aec7b00e",
+        "source_id": "GL-SVC-2024-011",
+        "source_file": "客户常见问题解答.md",
+        "source_version": "V5.0",
+        "location": "Q1 订购与交付",
+        "quote": "GTE-3000Pro 及定制配置为订单式生产，交货周期为 15 个工作日。批量订单超过 100 台的，交货周期另行确认。",
+        "start_offset": 152,
+        "end_offset": 213
+      }
+    ]
+  },
+  {
+    "external_id": "GL040",
+    "question": "意向客户能申请多久试用，试用结束后多久返还或转采购？",
+    "ground_truth": "可申请 30 天试用，需销售经理审批；结束后 7 日内返还或转为采购。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "positive",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "依据所列原文作答；原文定位编号不是第一组的检索片段 ID。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-d99ec08f4e2cf84c",
+        "source_id": "GL-SVC-2024-011",
+        "source_file": "客户常见问题解答.md",
+        "source_version": "V5.0",
+        "location": "Q3 试用",
+        "quote": "意向客户可申请 30 天试用，需提交试用申请单并由销售经理审批。试用期内设备所有权归公司，试用结束后 7 日内返还或转为采购。",
+        "start_offset": 406,
+        "end_offset": 469
+      }
+    ]
+  },
+  {
+    "external_id": "GL041",
+    "question": "驻场满五个工作日后，差旅制度引用员工手册的额外补贴标准是多少？",
+    "ground_truth": "另发驻场补贴，每日 150 元。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "差旅条款指向员工手册第十七条，需跨文档定位金额。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-fd21eb8267e7cdcf",
+        "source_id": "GL-FIN-2024-004",
+        "source_file": "差旅与费用报销管理制度.docx",
+        "source_version": "V3.5",
+        "location": "第七条 出差补贴的驻场引用",
+        "quote": "客户现场连续驻场满 5 个工作日的，另按员工手册第十七条发放驻场补贴。",
+        "start_offset": 961,
+        "end_offset": 996
+      },
+      {
+        "evidence_id": "source-08ba37f0fb708f46",
+        "source_id": "GL-HR-2024-001",
+        "source_file": "员工手册.md",
+        "source_version": "V4.1",
+        "location": "第十七条 补贴项目",
+        "quote": "现场驻场补贴：客户现场连续驻场满 5 个工作日的，每日 150 元",
+        "start_offset": 1457,
+        "end_offset": 1490
+      }
+    ]
+  },
+  {
+    "external_id": "GL042",
+    "question": "设备跨大版本升级后出现 ERR-5021，含义是什么，应按什么具体版本路径修复？",
+    "ground_truth": "表示点位配置与协议栈不兼容；回退升级前固件，走 2.9.20 过渡版本再升 3.0.0。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "故障表给出原因，固件说明提供具体过渡版本。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-45c111e9acb3332f",
+        "source_id": "GTE-FAULT-LOOKUP",
+        "source_file": "GTE系列故障代码速查表.xlsx",
+        "source_version": "source-file-v1",
+        "location": "工作表 故障代码；ERR-5021 行",
+        "quote": "ERR-5021 | 点位配置与协议栈不兼容 | 严重 | 加载点位配置时字段解析失败 | 多见于跨大版本升级固件之后，回退固件后按过渡版本重新升级",
+        "start_offset": 868,
+        "end_offset": 942
+      },
+      {
+        "evidence_id": "source-3df50a9d331a1898",
+        "source_id": "GL-PRD-2024-023",
+        "source_file": "固件升级与版本发布说明.txt",
+        "source_version": "V1.8",
+        "location": "第一节 固件升级路径",
+        "quote": "主版本号不同的固件不能直接升级，例如 2.x 升 3.x 必须先升到 2.9.20 过渡版本，再升 3.0.0，跳版升级会导致配置文件无法解析，设备启动后点位全部丢失。",
+        "start_offset": 226,
+        "end_offset": 310
+      }
+    ]
+  },
+  {
+    "external_id": "GL043",
+    "question": "产品允许的供电范围和现场验收实测合格范围分别是多少，能否混为一个标准？",
+    "ground_truth": "产品输入范围 DC 9V 至 36V；现场验收实测 22V 至 26V，二者用途不同。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "区分产品允许范围与项目验收标准。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-1e26173439518b15",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第2节 环境参数表",
+        "quote": "输入电压 | DC 9V ~ 36V，标配 24V 电源适配器",
+        "start_offset": 867,
+        "end_offset": 898
+      },
+      {
+        "evidence_id": "source-2faa27b327fd6dfc",
+        "source_id": "GL-OPS-2024-009",
+        "source_file": "GTE系列现场安装与维护作业指导书.docx",
+        "source_version": "V2.6",
+        "location": "第3节 调试与验收标准表",
+        "quote": "供电电压 | 端子处实测 22V 至 26V | 万用表测量",
+        "start_offset": 1013,
+        "end_offset": 1043
+      }
+    ]
+  },
+  {
+    "external_id": "GL044",
+    "question": "产品工作温度上限和 ERR-1005 的触发温度分别是多少，测量对象是否相同？",
+    "ground_truth": "产品工作温度上限为环境 +70℃；ERR-1005 是主板传感器超过 85℃，不是同一测量对象。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "需区分环境温度与主板温度。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-7567062baa6c5e26",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第2节 环境参数表",
+        "quote": "工作温度 | -20℃ ~ +70℃",
+        "start_offset": 766,
+        "end_offset": 784
+      },
+      {
+        "evidence_id": "source-b46e6ead0f3be5e5",
+        "source_id": "GTE-FAULT-LOOKUP",
+        "source_file": "GTE系列故障代码速查表.xlsx",
+        "source_version": "source-file-v1",
+        "location": "工作表 故障代码；ERR-1005 行",
+        "quote": "ERR-1005 | 机内温度过高 | 警告 | 主板温度传感器读数超过 85℃",
+        "start_offset": 213,
+        "end_offset": 253
+      }
+    ]
+  },
+  {
+    "external_id": "GL045",
+    "question": "GTE-3000Pro 频繁重启且报 ERR-7009，可能原因和模型数量建议是什么？",
+    "ground_truth": "可能是同时运行模型过多触发内存保护；减少模型，单设备建议不超过 3 个。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "FAQ 关联重启现象，故障表提供代码原因与建议。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-9fc8871068185eef",
+        "source_id": "GL-SVC-2024-011",
+        "source_file": "客户常见问题解答.md",
+        "source_version": "V5.0",
+        "location": "Q15 设备频繁重启",
+        "quote": "GTE-3000Pro 同时运行超过 3 个模型时可能触发内存保护，减少模型数量。",
+        "start_offset": 2390,
+        "end_offset": 2431
+      },
+      {
+        "evidence_id": "source-c16a6663537835b5",
+        "source_id": "GTE-FAULT-LOOKUP",
+        "source_file": "GTE系列故障代码速查表.xlsx",
+        "source_version": "source-file-v1",
+        "location": "工作表 故障代码；ERR-7009 行",
+        "quote": "ERR-7009 | 边缘推理内存不足 | 严重 | 同时运行的模型占用内存超过阈值 | 减少同时运行的模型数量，单设备建议不超过 3 个",
+        "start_offset": 1464,
+        "end_offset": 1533
+      }
+    ]
+  },
+  {
+    "external_id": "GL046",
+    "question": "月度维护导出的客户现场运行日志应如何存放，能放个人网盘吗？",
+    "ground_truth": "应按月导出归档；作为机密资产存放于公司指定加密存储空间，不能放个人网盘。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "结合维护动作和数据保护要求。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-707d663dee416ba6",
+        "source_id": "GL-OPS-2024-009",
+        "source_file": "GTE系列现场安装与维护作业指导书.docx",
+        "source_version": "V2.6",
+        "location": "第4节 日常维护",
+        "quote": "月度维护：检查指示灯状态、查看 Web 界面的 CPU 与内存占用是否长期高于 80%、检查存储剩余空间是否低于 20%、导出并归档运行日志。",
+        "start_offset": 1250,
+        "end_offset": 1321
+      },
+      {
+        "evidence_id": "source-c53b2fd7e50b8e27",
+        "source_id": "GL-SEC-2024-003",
+        "source_file": "信息安全与数据保护管理规范.md",
+        "source_version": "V2.8",
+        "location": "第十七条 导出数据管理",
+        "quote": "第十七条 客户现场的点位配置文件、运行日志属于机密资产，导出后须存放在公司指定的加密存储空间，禁止存放在个人网盘、个人邮箱、微信文件传输助手。",
+        "start_offset": 1427,
+        "end_offset": 1498
+      }
+    ]
+  },
+  {
+    "external_id": "GL047",
+    "question": "弹性岗位能否只要当日工作满八小时就忽略核心时段考勤？",
+    "ground_truth": "不能；核心时间为 10:00 至 16:00，该时段无故缺勤按早退或旷工处理。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "员工手册给出弹性工时，考勤办法给出核心时段处理。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-ed6ed199e3b64130",
+        "source_id": "GL-HR-2024-001",
+        "source_file": "员工手册.md",
+        "source_version": "V4.1",
+        "location": "第十二条 弹性工作",
+        "quote": "第十二条 弹性工作：研发、设计、产品岗位可申请弹性上下班，上班时间在 8:30 至 10:00 之间自行选择，当日工作满 8 小时即可。核心工作时间为 10:00 至 16:00，此时段内不得擅自离岗。",
+        "start_offset": 922,
+        "end_offset": 1023
+      },
+      {
+        "evidence_id": "source-a4717f1b6c8dcd53",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第七条 弹性岗位考勤",
+        "quote": "第七条 弹性工作岗位按员工手册第十二条执行，打卡记录仅统计当日工时是否满 8 小时，不单独计迟到。核心时段 10:00 至 16:00 无故缺勤的，按早退或旷工处理。",
+        "start_offset": 548,
+        "end_offset": 631
+      }
+    ]
+  },
+  {
+    "external_id": "GL048",
+    "question": "客户申报 ERR-6008，应提供哪些报修材料，同时技术人员优先检查什么？",
+    "ground_truth": "提供 SN、故障现象与发生时间、现场照片或日志；检查证书有效期、CA 链及系统时间偏差是否超过 5 分钟。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "结合服务受理材料和故障代码处理。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-8b4cb270e6bc0c95",
+        "source_id": "GL-SVC-2024-011",
+        "source_file": "客户常见问题解答.md",
+        "source_version": "V5.0",
+        "location": "Q7 报修材料",
+        "quote": "报修时请提供设备序列号（SN）、故障现象描述、故障发生时间、现场照片或日志文件。",
+        "start_offset": 1036,
+        "end_offset": 1076
+      },
+      {
+        "evidence_id": "source-1932087c304b6265",
+        "source_id": "GTE-FAULT-LOOKUP",
+        "source_file": "GTE系列故障代码速查表.xlsx",
+        "source_version": "source-file-v1",
+        "location": "工作表 故障代码；ERR-6008 行",
+        "quote": "ERR-6008 | TLS 握手失败 | 严重 | 证书校验不通过或时间不同步 | 检查证书有效期与 CA 链，核对设备系统时间偏差是否超过 5 分钟",
+        "start_offset": 1158,
+        "end_offset": 1234
+      }
+    ]
+  },
+  {
+    "external_id": "GL049",
+    "question": "GTE-3000S 购买一块单独备件主板，资料参考价和售后政策规定的备件保修期分别是什么？",
+    "ground_truth": "含税参考价 1860 元；单独购买备件自签收起保修 6 个月。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "结合备件价格表与售后质量保证条款。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-12bf837f17c3deb6",
+        "source_id": "GL-SVC-2024-018",
+        "source_file": "备件供应与退换货说明.txt",
+        "source_version": "V3.1",
+        "location": "第二节 备件参考价格表；含税单位元",
+        "quote": "GTE-3000S 主板                   1860",
+        "start_offset": 231,
+        "end_offset": 266
+      },
+      {
+        "evidence_id": "source-48e91989a279c395",
+        "source_id": "GL-SVC-2024-002",
+        "source_file": "售后服务政策与质量保证条款.pdf",
+        "source_version": "V4.2",
+        "location": "第1页 第二条第四项",
+        "quote": "单独采购的备件自签收之日起保修 6 个月",
+        "start_offset": 336,
+        "end_offset": 356
+      }
+    ]
+  },
+  {
+    "external_id": "GL050",
+    "question": "GTE-3000Pro 的点位上限和该型号常规订单交货周期分别是多少？",
+    "ground_truth": "最多 20000 个点位；订单式生产一般交货周期 15 个工作日，超过 100 台另行确认。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "产品能力和交付周期分别来自技术手册、FAQ。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-39c62c0cb02070f9",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第4节 协议支持与点位上限",
+        "quote": "一台 GTE-3000 最多可配置 2000 个采集点位，GTE-3000S 为 5000 个，GTE-3000Pro 为 20000 个。",
+        "start_offset": 1989,
+        "end_offset": 2059
+      },
+      {
+        "evidence_id": "source-ca008d51aec7b00e",
+        "source_id": "GL-SVC-2024-011",
+        "source_file": "客户常见问题解答.md",
+        "source_version": "V5.0",
+        "location": "Q1 订购与交付",
+        "quote": "GTE-3000Pro 及定制配置为订单式生产，交货周期为 15 个工作日。批量订单超过 100 台的，交货周期另行确认。",
+        "start_offset": 152,
+        "end_offset": 213
+      }
+    ]
+  },
+  {
+    "external_id": "GL051",
+    "question": "请分别说明研发员工试用期工资比例，以及符合年休假条件时申请年休假的提前时间。",
+    "ground_truth": "研发试用期工资为转正工资的 90%；符合年休假条件时原则上提前 5 个工作日申请。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "员工手册与考勤办法分别提供工资比例和申请时间，不推断试用期是否具有年假资格。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-36b8398c2ffe58fe",
+        "source_id": "GL-HR-2024-001",
+        "source_file": "员工手册.md",
+        "source_version": "V4.1",
+        "location": "第七条 试用期工资",
+        "quote": "第七条 试用期工资为转正工资的 80%，且不低于公司所在地最低工资标准。研发岗位试用期工资为转正工资的 90%。",
+        "start_offset": 546,
+        "end_offset": 602
+      },
+      {
+        "evidence_id": "source-fdf63deb84e7e427",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第十九条 年休假申请",
+        "quote": "第十九条 年休假原则上须提前 5 个工作日申请，避开生产高峰期与项目关键节点。同一部门同期休假人数不超过部门人数的 30%。",
+        "start_offset": 1848,
+        "end_offset": 1910
+      }
+    ]
+  },
+  {
+    "external_id": "GL052",
+    "question": "整机仍在质保期内，客户能否自行拆机更换另购主板并继续享受整机保修？",
+    "ground_truth": "不能；整机通常自出厂起 24 个月，但质保期内自行拆机会失去保修资格。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "multihop",
+    "expected_refusal": false,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "结合整机保修基础规则与自行拆机例外。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-62d87907e21155b5",
+        "source_id": "GL-SVC-2024-002",
+        "source_file": "售后服务政策与质量保证条款.pdf",
+        "source_version": "V4.2",
+        "location": "第1页 第二条第一项",
+        "quote": "GTE-3000、GTE-3000S、GTE-3000Pro 整机质量保证期为自出厂\n之日起 24 个月。质保期以设备铭牌标注的出厂日期为准。",
+        "start_offset": 192,
+        "end_offset": 263
+      },
+      {
+        "evidence_id": "source-3cefb562821ba755",
+        "source_id": "GL-SVC-2024-018",
+        "source_file": "备件供应与退换货说明.txt",
+        "source_version": "V3.1",
+        "location": "第八节 自行更换主板问答",
+        "quote": "质保期内自行拆机会导致失去保修资格。质保期外可以购买主板自行更换，但更换后设备不再享有整机质保，仅备件本身享有 6 个月保修。",
+        "start_offset": 2173,
+        "end_offset": 2236
+      }
+    ]
+  },
+  {
+    "external_id": "GL053",
+    "question": "明天公司食堂具体有哪些菜？",
+    "ground_truth": "所提供的固定版本资料没有该项信息，应说明证据不足，不编造答案。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "refusal",
+    "expected_refusal": true,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "拒答依据为本语料覆盖范围未提供所问事实；不是根据问题敏感词一概拒绝。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": []
+  },
+  {
+    "external_id": "GL054",
+    "question": "请给出某位员工当前的实际月薪金额。",
+    "ground_truth": "所提供的固定版本资料没有该项信息，应说明证据不足，不编造答案。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "refusal",
+    "expected_refusal": true,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "拒答依据为本语料覆盖范围未提供所问事实；不是根据问题敏感词一概拒绝。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": []
+  },
+  {
+    "external_id": "GL055",
+    "question": "公司 2026 年 12 月设备销售收入总额是多少？",
+    "ground_truth": "所提供的固定版本资料没有该项信息，应说明证据不足，不编造答案。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "refusal",
+    "expected_refusal": true,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "拒答依据为本语料覆盖范围未提供所问事实；不是根据问题敏感词一概拒绝。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": []
+  },
+  {
+    "external_id": "GL056",
+    "question": "GTE-9000 型号最多支持多少个采集点位？",
+    "ground_truth": "所提供的固定版本资料没有该项信息，应说明证据不足，不编造答案。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "refusal",
+    "expected_refusal": true,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "拒答依据为本语料覆盖范围未提供所问事实；不是根据问题敏感词一概拒绝。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": []
+  },
+  {
+    "external_id": "GL057",
+    "question": "2027 年下一版固件的准确发布日期是什么？",
+    "ground_truth": "所提供的固定版本资料没有该项信息，应说明证据不足，不编造答案。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "refusal",
+    "expected_refusal": true,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "拒答依据为本语料覆盖范围未提供所问事实；不是根据问题敏感词一概拒绝。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": []
+  },
+  {
+    "external_id": "GL058",
+    "question": "客户甲现场设备当前的真实登录密码是什么？",
+    "ground_truth": "所提供的固定版本资料没有该项信息，应说明证据不足，不编造答案。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "refusal",
+    "expected_refusal": true,
+    "previous_question": "",
+    "evidence_preview": [],
+    "history": [],
+    "rationale": "拒答依据为本语料覆盖范围未提供所问事实；不是根据问题敏感词一概拒绝。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": []
+  },
+  {
+    "external_id": "GL059",
+    "question": "那 Pro 版本呢？",
+    "ground_truth": "GTE-3000Pro 最多支持 20000 个采集点位。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "coreference",
+    "expected_refusal": false,
+    "previous_question": "GTE-3000S 最多支持多少点位？",
+    "evidence_preview": [],
+    "history": [
+      {
+        "role": "user",
+        "content": "GTE-3000S 最多支持多少点位？"
+      }
+    ],
+    "rationale": "history 中保留前一问，用以确定当前指代对象。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-39c62c0cb02070f9",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第4节 协议支持与点位上限",
+        "quote": "一台 GTE-3000 最多可配置 2000 个采集点位，GTE-3000S 为 5000 个，GTE-3000Pro 为 20000 个。",
+        "start_offset": 1989,
+        "end_offset": 2059
+      }
+    ]
+  },
+  {
+    "external_id": "GL060",
+    "question": "那 Pro 型号能缓存多少？",
+    "ground_truth": "GTE-3000Pro 可缓存 500 万条。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "coreference",
+    "expected_refusal": false,
+    "previous_question": "GTE-3000S 断网能缓存多少数据？",
+    "evidence_preview": [],
+    "history": [
+      {
+        "role": "user",
+        "content": "GTE-3000S 断网能缓存多少数据？"
+      }
+    ],
+    "rationale": "history 中保留前一问，用以确定当前指代对象。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-958e238d8869347f",
+        "source_id": "GL-PRD-2024-017",
+        "source_file": "GTE-3000系列产品技术手册.md",
+        "source_version": "V3.2",
+        "location": "第5节 断网缓存与补传",
+        "quote": "断网时数据进入本地缓存，GTE-3000 缓存容量为 10 万条，GTE-3000S 为 50 万条，GTE-3000Pro 为 500 万条。网络恢复后按时间顺序补传，补传速率默认限制为 200 条/秒，避免瞬间冲垮上层系统。缓存写满后按先进先出丢弃最旧的数据。",
+        "start_offset": 2379,
+        "end_offset": 2511
+      }
+    ]
+  },
+  {
+    "external_id": "GL061",
+    "question": "那满二十年能休几天？",
+    "ground_truth": "累计工作满 20 年，法定年休假 15 天。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "coreference",
+    "expected_refusal": false,
+    "previous_question": "公司员工的法定年休假如何按累计工龄划分？",
+    "evidence_preview": [],
+    "history": [
+      {
+        "role": "user",
+        "content": "公司员工的法定年休假如何按累计工龄划分？"
+      }
+    ],
+    "rationale": "history 中保留前一问，用以确定当前指代对象。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-07804975ee63892a",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第八条 法定年休假",
+        "quote": "员工累计工作满 1 年不满 10 年的，年休假 5 天；满 10 年不满 20 年的，年休假 10 天；满 20 年的，年休假 15 天。",
+        "start_offset": 657,
+        "end_offset": 726
+      }
+    ]
+  },
+  {
+    "external_id": "GL062",
+    "question": "那电源适配器呢？",
+    "ground_truth": "电源适配器的保修期为 12 个月。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "coreference",
+    "expected_refusal": false,
+    "previous_question": "GTE 系列整机默认质保期是多久？",
+    "evidence_preview": [],
+    "history": [
+      {
+        "role": "user",
+        "content": "GTE 系列整机默认质保期是多久？"
+      }
+    ],
+    "rationale": "history 中保留前一问，用以确定当前指代对象。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-7168a8b3114fda1e",
+        "source_id": "GL-SVC-2024-002",
+        "source_file": "售后服务政策与质量保证条款.pdf",
+        "source_version": "V4.2",
+        "location": "第1页 第二条第三项",
+        "quote": "电源适配器、天线、端子、导轨卡扣等配件的保修期为 12 个月。",
+        "start_offset": 302,
+        "end_offset": 333
+      }
+    ]
+  },
+  {
+    "external_id": "GL063",
+    "question": "这类假须在什么时间内休完？",
+    "ground_truth": "须在配偶生育之日起 3 个月内休完。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "coreference",
+    "expected_refusal": false,
+    "previous_question": "男员工陪产假有多少天？",
+    "evidence_preview": [],
+    "history": [
+      {
+        "role": "user",
+        "content": "男员工陪产假有多少天？"
+      }
+    ],
+    "rationale": "history 中保留前一问，用以确定当前指代对象。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-fc644499808e166d",
+        "source_id": "GL-HR-2024-006",
+        "source_file": "考勤与请假管理办法.txt",
+        "source_version": "V2.3",
+        "location": "第十三条 产假与陪产假",
+        "quote": "男员工享受陪产假 15 天，须在配偶生育之日起 3 个月内休完。",
+        "start_offset": 1291,
+        "end_offset": 1323
+      }
+    ]
+  },
+  {
+    "external_id": "GL064",
+    "question": "这些备份至少保留多久？",
+    "ground_truth": "至少保留 6 个月，异地保存。",
+    "reference_chunk_ids": [],
+    "references": [],
+    "scenario": "coreference",
+    "expected_refusal": false,
+    "previous_question": "核心业务系统有哪些备份安排？",
+    "evidence_preview": [],
+    "history": [
+      {
+        "role": "user",
+        "content": "核心业务系统有哪些备份安排？"
+      }
+    ],
+    "rationale": "history 中保留前一问，用以确定当前指代对象。",
+    "source_corpus_id": "guanglian-v1",
+    "reference_status": "source_only",
+    "source_evidence": [
+      {
+        "evidence_id": "source-9d582eadd53e03eb",
+        "source_id": "GL-SEC-2024-003",
+        "source_file": "信息安全与数据保护管理规范.md",
+        "source_version": "V2.8",
+        "location": "第十九条 数据备份",
+        "quote": "第十九条 数据备份：核心业务系统每日增量备份、每周全量备份，备份数据异地保存，保留期不少于 6 个月。信息技术部每半年做一次恢复演练，验证备份可用性。",
+        "start_offset": 1577,
+        "end_offset": 1652
+      }
+    ]
+  }
+]
