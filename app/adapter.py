@@ -49,7 +49,11 @@ def key(body):
 
 
 def fixture(body):
-    for line in (FIXTURES / "runs.jsonl").read_text(encoding="utf8").splitlines():
+    lines = (FIXTURES / "runs.jsonl").read_text(encoding="utf8").splitlines()
+    r2 = FIXTURES / "release2-runs.jsonl"
+    if r2.exists():
+        lines += r2.read_text(encoding="utf8").splitlines()
+    for line in lines:
         row = json.loads(line)
         if key(row["request"]) == key(body):
             return copy.deepcopy(row["response"])
@@ -60,7 +64,7 @@ async def query(config, body):
     started = perf_counter()
     if config["mode"] == "fixture":
         response = fixture(body)
-        source = "fixture/local/extract；仅开发验证"
+        source = response.get("data_source", "fixture/local/extract；仅开发验证")
     else:
         secret = config.get("api_key_encrypted", "")
         headers = {"Authorization": "Bearer " + CIPHER.decrypt(secret.encode()).decode()} if secret else {}

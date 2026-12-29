@@ -1,4 +1,4 @@
--- MySQL 8.4; run against an empty utf8mb4 database
+-- MySQL 8.4; use an empty utf8mb4 database
 
 CREATE TABLE audit (
 	id INTEGER NOT NULL AUTO_INCREMENT, 
@@ -6,6 +6,21 @@ CREATE TABLE audit (
 	action VARCHAR(100) NOT NULL, 
 	detail TEXT NOT NULL, 
 	created_at DATETIME NOT NULL, 
+	PRIMARY KEY (id)
+)
+
+;
+
+
+CREATE TABLE dataset_versions (
+	id INTEGER NOT NULL AUTO_INCREMENT, 
+	dataset_id INTEGER NOT NULL, 
+	number INTEGER NOT NULL, 
+	label VARCHAR(100) NOT NULL, 
+	digest VARCHAR(64) NOT NULL, 
+	created_by VARCHAR(80) NOT NULL, 
+	created_at DATETIME NOT NULL, 
+	payload JSON NOT NULL, 
 	PRIMARY KEY (id)
 )
 
@@ -37,6 +52,21 @@ CREATE TABLE evaluations (
 	snapshot JSON NOT NULL, 
 	summary JSON NOT NULL, 
 	PRIMARY KEY (id)
+)
+
+;
+
+
+CREATE TABLE result_annotations (
+	id INTEGER NOT NULL AUTO_INCREMENT, 
+	evaluation_id INTEGER NOT NULL, 
+	result_id INTEGER NOT NULL, 
+	category VARCHAR(40) NOT NULL, 
+	note TEXT NOT NULL, 
+	actor VARCHAR(80) NOT NULL, 
+	updated_at DATETIME NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (result_id)
 )
 
 ;

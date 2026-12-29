@@ -1,0 +1,46 @@
+import fs from 'node:fs'
+import path from 'node:path'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright')
+const artifacts=path.resolve('../artifacts');fs.mkdirSync(artifacts,{recursive:true})
+const browser=await chromium.launch({channel:'chrome',headless:true})
+const page=await browser.newPage({viewport:{width:1440,height:1050}})
+const errors=[];page.on('pageerror',e=>errors.push(e.message))
+const base='http://127.0.0.1:8021'
+async function finished(){await page.waitForFunction(()=>{const b=Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('导出 Word'));return b&&!b.disabled},null,{timeout:45000})}
+async function createTask(){await page.getByRole('button',{name:'运行评测 →',exact:true}).click();await page.getByLabel('实际索引版本').fill('r2-authored-corpus-v1');await page.getByRole('checkbox',{name:'使用已保存的 LLM 裁判配置'}).check();await page.getByRole('checkbox',{name:'我确认这是离线教学回放，不代表线上质量。'}).check();const response=page.waitForResponse(r=>r.url().endsWith('/api/evaluations')&&r.request().method()==='POST');await page.getByRole('button',{name:'创建并开始评测 →',exact:true}).click();const data=await(await response).json();await finished();return data.task_id}
+try{
+ await page.goto(base)
+ await page.getByLabel('账号',{exact:true}).fill('admin');await page.getByLabel('密码',{exact:true}).fill('Browser-test-only-3948');await page.getByRole('button',{name:'登录工作台 →'}).click()
+ await page.getByRole('button',{name:'加载 R2 多场景教学验证集',exact:true}).click()
+ await page.locator('.section-heading').getByRole('heading',{name:'R2 多场景教学验证',exact:true}).waitFor()
+ const jsonDownload=page.waitForEvent('download');await page.getByRole('button',{name:'导出样例 JSON',exact:true}).click();await(await jsonDownload).saveAs(path.join(artifacts,'r2-export.json'))
+ const templateDownload=page.waitForEvent('download');await page.getByRole('button',{name:'CSV 模板',exact:true}).click();await(await templateDownload).saveAs(path.join(artifacts,'r2-template.csv'))
+ const name='R2 浏览器导入验收 '+Date.now()
+ await page.getByRole('button',{name:'＋ 新建数据集',exact:true}).click();await page.getByLabel('名称',{exact:true}).fill(name);await page.getByLabel('问答大脑知识库别名').fill('r2-demo');await page.getByLabel('语料 / 索引版本说明').fill('r2-authored-corpus-v1');await page.getByRole('button',{name:'保存数据集',exact:true}).click();await page.getByRole('button',{name,exact:true}).click()
+ await page.getByRole('button',{name:'批量导入',exact:true}).click()
+ const cases=JSON.parse(fs.readFileSync('../fixtures/release2-cases.json','utf8'));cases.push({...cases[0],question:'',external_id:'INVALID'})
+ await page.getByLabel('文件内容').fill(JSON.stringify(cases));await page.getByRole('button',{name:'开始导入',exact:true}).click();await page.getByText('成功 6 条，失败 1 条。',{exact:true}).waitFor()
+ await page.screenshot({path:path.join(artifacts,'r2-01-import.png'),fullPage:true});await page.getByRole('button',{name:'关闭',exact:true}).click()
+ const corefRow=page.locator('tr').filter({hasText:'R203'});await corefRow.getByRole('button',{name:'编辑 / 证据',exact:true}).click();const history=await page.getByLabel('完整对话上下文（JSON 数组）').inputValue();if(!history.includes('我想申请年假'))throw Error('history lost');await page.getByRole('button',{name:'保存样例',exact:true}).click()
+ await page.getByRole('button',{name:'冻结数据集版本',exact:true}).click();await page.getByLabel('版本名称',{exact:true}).fill('R2-browser-v1');await page.getByRole('button',{name:'确认冻结',exact:true}).click();await page.getByRole('button',{name:/▣ R2-browser-v1/}).click();await page.getByRole('heading',{name:'冻结版本 R2-browser-v1',exact:true}).waitFor();await page.getByRole('button',{name:'关闭',exact:true}).click()
+ await page.getByRole('button',{name:'服务接入'}).click();await page.getByRole('checkbox',{name:'允许新任务启用 LLM 裁判'}).check();await page.getByLabel('裁判 Base URL').fill('http://127.0.0.1:8022/v1');await page.getByLabel('裁判模型名').fill('protocol-test-stub-not-a-real-llm');await page.getByLabel('服务 / 模型版本说明').fill('browser-protocol-test-only');await page.getByRole('button',{name:'保存裁判配置',exact:true}).click();await page.getByText('裁判配置已保存。新任务将冻结模型、提示词和参数；既有任务不会更改',{exact:true}).waitFor()
+ await page.getByRole('button',{name:/评估数据集/}).click();await page.getByRole('button',{name,exact:true}).click()
+ await page.request.post('http://127.0.0.1:8022/test/fail-next')
+ const parent=await createTask()
+ await page.getByRole('button',{name:'筛选坏例',exact:true}).click();await page.locator('.bad-highlight').first().waitFor()
+ await page.getByRole('button',{name:'查看与归因 →'}).first().click();await page.getByLabel('归因类别').selectOption('other');await page.getByLabel('复核说明').fill('浏览器协议验收：测试固定桩，不代表真实质量。');await page.getByRole('button',{name:'保存归因',exact:true}).click();await page.getByText('人工归因已保存（不会改变原始评分）',{exact:true}).waitFor();await page.getByRole('button',{name:'关闭',exact:true}).click()
+ await page.screenshot({path:path.join(artifacts,'r2-02-results.png'),fullPage:true})
+ const word=page.waitForEvent('download');await page.getByRole('button',{name:'导出 Word 报告 ↗',exact:true}).click();await(await word).saveAs(path.join(artifacts,'r2-protocol-test-report.docx'))
+ const retryResponse=page.waitForResponse(r=>r.url().endsWith(`/api/evaluations/${parent}/retry`)&&r.request().method()==='POST');await page.getByRole('button',{name:'重试裁判失败项',exact:true}).click();const child=(await(await retryResponse).json()).task_id;await finished();await page.getByRole('button',{name:'查看原任务',exact:true}).waitFor();await page.getByRole('button',{name:'查看原任务',exact:true}).click();await finished()
+ await page.getByRole('button',{name:/评估数据集/}).click();await page.getByRole('button',{name,exact:true}).click();const second=await createTask()
+ await page.getByRole('button',{name:/质量看板/}).click();await page.getByLabel('看板评测任务').selectOption(String(second));await page.getByRole('img',{name:'四项质量指标雷达图',exact:true}).waitFor();await page.locator('canvas').nth(2).waitFor()
+ await page.getByLabel('分组对比方式').selectOption('parameters');await page.getByText('同数据与裁判的各参数快照取最近一次；仅展示，不构成控制变量调参结论。',{exact:true}).waitFor();await page.getByLabel('分组对比方式').selectOption('scenario')
+ await page.screenshot({path:path.join(artifacts,'r2-03-dashboard.png'),fullPage:true})
+ const canvasCount=await page.locator('canvas').count();if(canvasCount<3)throw Error('expected three ECharts charts')
+ await page.getByRole('button',{name:'查看任务与单题 →',exact:true}).click();await page.getByRole('heading',{name:`任务 #${second} · 评估结果`,exact:true}).waitFor()
+ await page.getByRole('button',{name:/质量看板/}).click();await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(artifacts,'r2-04-mobile.png'),fullPage:true})
+ if(errors.length)throw Error('Page runtime errors: '+errors.join(';'))
+ fs.writeFileSync(path.join(artifacts,'release2-browser-validation.json'),JSON.stringify({passed:true,judge:'local protocol test stub, NOT a real model',parent,child,second,canvasCount,runtimeErrors:errors,checks:['batch import partial failure','CSV template and JSON export','history persistence','version freezing','judge config','four indicators','bad case highlight and annotation','judge retry preserves parent','Word export','ECharts radar/trend/groups','task drilldown','mobile layout']},null,2))
+ console.log('Release 2 browser workflow passed. Judge scores are protocol-test stubs only.')
+}catch(e){await page.screenshot({path:path.join(artifacts,'r2-failure.png'),fullPage:true});fs.writeFileSync(path.join(artifacts,'r2-failure.txt'),String(e)+'\n'+errors.join('\n')+'\n'+await page.locator('body').innerText());throw e}finally{await browser.close()}
+

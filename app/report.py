@@ -21,10 +21,17 @@ def docx_report(report):
     d.styles["Title"].font.size = Pt(18)
     for border in d.styles["Title"].element.xpath("./w:pPr/w:pBdr/w:bottom"):
         border.set(qn("w:val"), "nil")
-    d.add_heading("质量卫士 · 检索质量评估报告", 0)
+    d.add_heading("质量卫士 · 质量评估报告", 0)
     d.add_paragraph(f"任务 #{report['id']}    状态：{report['status']}    创建时间：{report['created_at']} UTC")
     snap, summary = report["snapshot"], report["summary"]
-    d.add_paragraph("本报告为 Release 1：仅计算检索指标，Faithfulness 与 Relevancy 尚未启用，不计零分；本次结果不构成上线门禁结论。")
+    d.add_paragraph("缺失、未配置或失败的裁判评分为未知，不计零分。本次结果不构成上线门禁结论。裁判分数为模型判断，需结合证据复核。")
+    if snap.get("retry"):
+        d.add_paragraph(f"本报告仅包含失败重试子集；原任务 #{snap['retry']['parent_task_id']}，不可与全量任务直接比较均分。")
+    if snap.get("frozen_version"):
+        d.add_paragraph(f"冻结版本：{snap['frozen_version']['label']}（#{snap['frozen_version']['id']}）；输入快照：{snap['dataset_version']}")
+    if snap.get("judge", {}).get("enabled"):
+        j = snap["judge"]
+        d.add_paragraph(f"裁判：{j.get('model')}；服务版本说明：{j.get('provider_revision')}；提示词：{j.get('prompt_version')}；temperature=0。固定参数不保证供应商返回严格确定。")
     if snap["connection"]["mode"] == "fixture":
         d.add_paragraph("数据来源：第二组离线教学回放（local / extract），仅用于开发验证，不代表线上模型质量。")
     d.add_heading("数据与参数快照", 1)
@@ -32,21 +39,22 @@ def docx_report(report):
         d.add_paragraph(f"{key}：{value}")
     d.add_heading("指标口径与结果", 1)
     d.add_paragraph("首轮 attempts[0].retrieved 按 rank 排序，以 (doc_id, chunk_id) 去重后取前 K 条。Recall 分母为金标数，Precision 分母固定为 K。拒答题与故障不进入正向检索均值。补查、最终引用与检索指标分开记录。")
-    table = d.add_table(rows=1, cols=3)
+    table = d.add_table(rows=1, cols=5)
     table.style = "Table Grid"
-    for c, text in zip(table.rows[0].cells, ("分组", "Recall@k", "Precision@k")):
+    for c, text in zip(table.rows[0].cells, ("分组", "Recall@k", "Precision@k", "Faithfulness", "Relevancy")):
         c.text = text
     def fmt(v):
         return "不适用 / 未启用" if v is None else f"{v:.4f}"
     for name, values in [("总体", summary), *summary.get("scenarios", {}).items()]:
         cells = table.add_row().cells
         cells[0].text, cells[1].text, cells[2].text = name, fmt(values.get("recall")), fmt(values.get("precision"))
+        cells[3].text, cells[4].text = fmt(values.get("faithfulness")), fmt(values.get("relevancy"))
+    d.add_paragraph(f"裁判有效样例：{summary.get('judge_scored_count', 0)}；未知评分：{summary.get('judge_unknown_count', 0)}；有效拒答题：{summary.get('refusal_scored_count', 0)}；拒答正确率：{fmt(summary.get('refusal_correct_rate'))}；误答率：{fmt(summary.get('refusal_false_answer_rate'))}。")
     d.add_paragraph(f"有效检索评分样例：{summary.get('scored_count', 0)}；故障：{summary.get('fault_count', 0)}；完成结果：{report['progress']}/{len(snap['cases'])}。")
     d.add_heading("坏例与改进方向", 1)
-    bad = [r for r in report["results"] if r["response"]["status"] not in ("answered", "refused")
-           or (r["case"]["expected_refusal"] != (r["response"]["status"] == "refused"))
-           or (r["metrics"]["recall"] is not None and r["metrics"]["recall"] < 1)]
-    d.add_paragraph(f"共 {len(bad)} 条需复核。召回缺失应核对金标、改写与召回；证据充分但回答错误需在下一迭代结合独立裁判分析。")
+    from .metrics import bad_reasons
+    bad = [r for r in report["results"] if bad_reasons(r)]
+    d.add_paragraph(f"共 {len(bad)} 条需复核（分析筛选阈值 0.8，不是上线门禁）。召回缺失应核对金标、改写与召回；证据充分但回答失真时检查生成。低 Precision 不直接证明错排，需人工确认。")
     for item in bad:
         d.add_paragraph(f"{item['case'].get('external_id') or item['case']['id']}：{item['case']['question']}；状态 {item['response']['status']}；Recall {fmt(item['metrics']['recall'])}")
     d.add_heading("逐条结果", 1)
@@ -59,6 +67,16 @@ def docx_report(report):
             d.add_paragraph(f"{label}：{value}")
         if item.get("error"):
             d.add_paragraph("错误：" + item["error"])
+        for metric in ("faithfulness", "relevancy"):
+            grade = item.get("judge", {}).get(metric)
+            d.add_paragraph(f"{metric}：{fmt(metrics.get(metric))}；理由：{grade.get('reason') if grade else '未评分 / 不适用'}")
+        if case.get("history"):
+            d.add_paragraph("对话上下文：" + json.dumps(case["history"], ensure_ascii=False))
+        if case.get("rationale"):
+            d.add_paragraph("标注依据：" + case["rationale"])
+        for evidence in case.get("source_evidence", []):
+            d.add_paragraph(f"标准原文：{evidence['source_file']}，{evidence['source_version']}，{evidence['location']}。")
+            d.add_paragraph(evidence["quote"])
     d.core_properties.created = __import__("datetime").datetime(2000, 1, 1)
     d.core_properties.modified = __import__("datetime").datetime(2000, 1, 1)
     buf = io.BytesIO()

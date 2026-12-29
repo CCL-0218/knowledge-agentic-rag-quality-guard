@@ -46,6 +46,7 @@ class Setting(Base):
 
 class Dataset(Base):
     __tablename__ = "datasets"
+    __table_args__ = {"sqlite_autoincrement": True}
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100), unique=True)
     kb_id: Mapped[str] = mapped_column(String(80))
@@ -80,3 +81,35 @@ class Result(Base):
     evaluation_id: Mapped[int] = mapped_column(ForeignKey("evaluations.id"))
     case_id: Mapped[int] = mapped_column(Integer)
     payload: Mapped[dict] = mapped_column(JSON)
+
+
+class DatasetVersion(Base):
+    """Append-only snapshots; deliberately no cascade to the editable dataset."""
+    __tablename__ = "dataset_versions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    dataset_id: Mapped[int] = mapped_column(Integer, index=True)
+    number: Mapped[int] = mapped_column(Integer)
+    label: Mapped[str] = mapped_column(String(100))
+    digest: Mapped[str] = mapped_column(String(64))
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    payload: Mapped[dict] = mapped_column(JSON)
+
+
+class Annotation(Base):
+    __tablename__ = "result_annotations"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    evaluation_id: Mapped[int] = mapped_column(Integer, index=True)
+    result_id: Mapped[int] = mapped_column(Integer, unique=True)
+    category: Mapped[str] = mapped_column(String(40))
+    note: Mapped[str] = mapped_column(Text, default="")
+    actor: Mapped[str] = mapped_column(String(80))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+def next_dataset_id(db):
+    """Keep archived task/version identities safe on legacy SQLite databases."""
+    from sqlalchemy import func, select
+    values = [db.scalar(select(func.max(m.dataset_id))) or 0 for m in (DatasetVersion, Evaluation)]
+    values.append(db.scalar(select(func.max(Dataset.id))) or 0)
+    return max(values) + 1

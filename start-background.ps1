@@ -3,7 +3,7 @@ Set-Location -LiteralPath $PSScriptRoot
 $healthUrl = 'http://127.0.0.1:8020/api/health'
 try {
     $existing = Invoke-RestMethod -Uri $healthUrl -TimeoutSec 2
-    if ($existing.status -eq 'ok' -and $existing.release -eq 1) {
+    if ($existing.status -eq 'ok' -and $existing.release -ge 2) {
         Write-Host '服务已经运行：http://127.0.0.1:8020'
         exit 0
     }
@@ -31,7 +31,7 @@ for ($attempt = 0; $attempt -lt 20; $attempt++) {
     if ($service.HasExited) { throw '服务启动失败，请查看 data/service.stderr.log。' }
     try {
         $health = Invoke-RestMethod -Uri $healthUrl -TimeoutSec 2
-        if ($health.status -eq 'ok' -and $health.release -eq 1) {
+        if ($health.status -eq 'ok' -and $health.release -ge 2) {
             Set-Content -LiteralPath (Join-Path $serviceData 'service.pid') -Value $service.Id
             Write-Host '服务已启动：http://127.0.0.1:8020'
             $loginFile = Join-Path $serviceData 'initial-login.txt'

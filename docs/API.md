@@ -1,5 +1,7 @@
 # Release 1 API 调用说明
 
+> 历史 R1 说明。当前新增接口见 Release2_API.md，实际 Schema 以 openapi.json 为准。
+
 本地根地址 `http://127.0.0.1:8020`。完整 Schema 见本目录 `openapi.json` 或运行后的 `/docs`。所有业务接口使用 `Authorization: Bearer <质量卫士登录令牌>`；该令牌不同于第二组独立评测令牌。
 
 ## 权限

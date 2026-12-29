@@ -13,8 +13,10 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 
-from . import adapter, runner
-from .db import Audit, Base, Case, Dataset, Evaluation, Result, Session, Setting, User, engine, now
+from . import adapter, runner, judge
+from .release2 import freeze, version_dict, version_lock, router as release2_router
+from .corpus import router as corpus_router
+from .db import Audit, Base, Case, Dataset, DatasetVersion, Evaluation, Result, Session, Setting, User, engine, now, next_dataset_id
 from .report import docx_report
 from .schemas import CaseIn, ConfigIn, DatasetIn, Login, QueryIn, TaskIn, UserIn
 from .security import CIPHER, audit, check_password, current_user, password_hash, roles, token_for
@@ -41,7 +43,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="质量卫士 Release 1", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="质量卫士 Release 2", version="2.0.0", lifespan=lifespan)
 
 
 def get_or_404(db, model, id):
@@ -71,6 +73,8 @@ def dataset_dict(db, obj):
     return {"id": obj.id, "name": obj.name, "kb_id": obj.kb_id, "description": obj.description,
             "corpus_revision": obj.corpus_revision, "updated_at": obj.updated_at.isoformat(),
             "case_count": len(cases), "scenarios": dict(Counter(c.payload["scenario"] for c in cases)),
+            "pending_reference_count": sum(c.payload.get("reference_status") == "source_only" for c in cases),
+            "source_corpus_id": next((c.payload.get("source_corpus_id") for c in cases if c.payload.get("source_corpus_id")), ""),
             "task_count": len(db.scalars(select(Evaluation.id).where(Evaluation.dataset_id == obj.id)).all())}
 
 
@@ -80,6 +84,8 @@ def case_dict(case):
 
 def task_dict(task):
     snap = {**task.snapshot, "connection": safe_connection(task.snapshot["connection"])}
+    if "judge" in snap:
+        snap["judge"] = judge.safe_config(snap["judge"])
     return {"id": task.id, "dataset_id": task.dataset_id, "created_by": task.created_by,
             "created_at": task.created_at.isoformat(), "completed_at": task.completed_at.isoformat() if task.completed_at else None,
             "status": task.status, "progress": task.progress, "total": len(snap["cases"]),
@@ -88,7 +94,7 @@ def task_dict(task):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "release": 1, "database": engine.dialect.name}
+    return {"status": "ok", "release": 2, "database": engine.dialect.name}
 
 
 @app.post("/api/auth/login")
@@ -221,6 +227,9 @@ def dataset_add(body: DatasetIn, user=Depends(ADMIN)):
     try:
         with Session.begin() as db:
             obj = Dataset(**body.model_dump())
+            # Older SQLite databases did not use AUTOINCREMENT. Avoid reusing
+            # a deleted dataset ID still referenced by immutable versions/tasks.
+            obj.id = next_dataset_id(db)
             db.add(obj)
             db.flush()
             result = dataset_dict(db, obj)
@@ -236,7 +245,9 @@ def dataset_update(id: int, body: DatasetIn, user=Depends(ADMIN)):
         with Session.begin() as db:
             obj = get_or_404(db, Dataset, id)
             count = db.scalar(select(Case.id).where(Case.dataset_id == id).limit(1))
-            if count and obj.kb_id != body.kb_id:
+            existing_cases = db.scalars(select(Case).where(Case.dataset_id == id)).all()
+            mapping_draft = existing_cases and all(c.payload.get("source_corpus_id") == "guanglian-v1" for c in existing_cases)
+            if count and obj.kb_id != body.kb_id and not mapping_draft:
                 raise HTTPException(409, "已有样例时不能更换绑定知识库，请新建数据集")
             for k, v in body.model_dump().items():
                 setattr(obj, k, v)
@@ -322,6 +333,7 @@ def demo_load(user=Depends(ADMIN)):
             if db.scalar(select(Dataset.id).where(Dataset.name == name)):
                 continue
             ds = Dataset(name=name, kb_id=kb, description="仅开发验证；local 检索、extract 摘录，不代表线上模型质量", corpus_revision="group2-handoff-v0.3-teaching")
+            ds.id = next_dataset_id(db)
             db.add(ds)
             db.flush()
             for g in (x for x in gold if x["kb_id"] == kb):
@@ -340,16 +352,28 @@ def task_add(body: TaskIn, user=Depends(EXECUTE)):
     config = connection()
     if config["mode"] == "fixture" and not body.acknowledge_fixture:
         raise HTTPException(422, "请明确确认：离线教学回放不代表线上模型质量")
-    with Session.begin() as db:
+    judge_config = judge.snapshot(judge.config()) if body.judge_enabled else {"enabled": False}
+    if body.judge_enabled and not judge_config.get("enabled"):
+        raise HTTPException(422, "请先在裁判配置中启用并保存实际模型；未配置时不会生成评分")
+    with version_lock, Session.begin() as db:
         ds = get_or_404(db, Dataset, body.dataset_id)
-        cases = [case_dict(c) for c in db.scalars(select(Case).where(Case.dataset_id == ds.id).order_by(Case.id))]
+        frozen = get_or_404(db, DatasetVersion, body.version_id) if body.version_id else freeze(db, ds, user.username, reuse=True)
+        if frozen.dataset_id != ds.id:
+            raise HTTPException(422, "冻结版本不属于所选数据集")
+        cases = frozen.payload["cases"]
         if not cases:
             raise HTTPException(422, "数据集没有样例")
-        dataset = dataset_dict(db, ds)
-        version_input = {"dataset": {k: dataset[k] for k in ("name", "kb_id", "corpus_revision")}, "cases": cases}
-        version = hashlib.sha256(json.dumps(version_input, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-        snapshot = {"dataset": dataset, "dataset_version": version, "cases": cases,
-                    "parameters": body.model_dump(exclude={"dataset_id", "acknowledge_fixture"}), "connection": config,
+        if any(c.get("reference_status") == "source_only" for c in cases):
+            raise HTTPException(422, "此版本仍有待对齐的原文证据；先绑定第一组实际文档/子块 UUID，核对拒答覆盖范围并冻结新版本，再创建真实评测。原文定位编号不能计算检索分数。")
+        if any(c.get("source_corpus_id") == "guanglian-v1" for c in cases) and config["mode"] == "fixture":
+            raise HTTPException(422, "业务资料题集未录制问答结果；请对接真实问答服务，不使用教学回放冒充评测。")
+        dataset = frozen.payload["dataset"]
+        parameters = body.model_dump(exclude={"dataset_id", "acknowledge_fixture", "version_id"})
+        if body.judge_enabled:
+            parameters.update(judge_model=judge_config["model"], judge_prompt=judge_config["prompt_version"])
+        snapshot = {"release": 2, "dataset": dataset, "dataset_version": frozen.digest, "cases": cases,
+                    "frozen_version": version_dict(frozen), "judge": judge_config,
+                    "parameters": parameters, "connection": config,
                     "metric_contract": "group2-v0.3-first-attempt-pair-precision-denominator-k",
                     "chunk_size_policy": "仅记录已有索引配置，不发送给问答接口；更改数值不会重建索引"}
         task = Evaluation(dataset_id=ds.id, created_by=user.username, snapshot=snapshot)
@@ -377,7 +401,7 @@ def report_data(id):
     with Session() as db:
         task = get_or_404(db, Evaluation, id)
         result = task_dict(task)
-        result["results"] = [r.payload for r in db.scalars(select(Result).where(Result.evaluation_id == id).order_by(Result.case_id))]
+        result["results"] = [{**r.payload, "result_id": r.id} for r in db.scalars(select(Result).where(Result.evaluation_id == id).order_by(Result.case_id))]
     return result
 
 
@@ -402,6 +426,9 @@ def audit_list(user=Depends(ADMIN)):
     with Session() as db:
         return [{"id": r.id, "actor": r.actor, "action": r.action, "detail": r.detail, "created_at": r.created_at.isoformat()} for r in db.scalars(select(Audit).order_by(Audit.id.desc()).limit(200))]
 
+
+app.include_router(release2_router)
+app.include_router(corpus_router)
 
 STATIC = ROOT / "frontend" / "dist"
 if STATIC.exists():

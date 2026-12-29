@@ -1,9 +1,15 @@
-# 质量卫士 · 第一次迭代
+# 质量卫士 · 第二次迭代（Release 2）
 
-> 本文件夹是独立的 GitHub 仓库根目录。上传时上传其中的文件与子文件夹即可，不需要原工作区中的其他小组目录。
-> 保留了源码、教学样例、接口文档、测试和小型已构建前端；未包含真实账号密码、数据库、密钥或依赖目录。
+> 迭代二 GitHub 上传版。此目录可作为仓库根目录，包含源码、测试、文档、64题资料草稿和已构建前端，不包含本机账号密码、密钥、数据库或依赖目录。
+>
+> **更新已有迭代一仓库**：在本地交付文件夹中双击 upload-release2.cmd。上传工具仅保留在本地，不包含在Git提交清单中。详情见 [GitHub上传说明](docs/GitHub上传说明.md)。
 
-### 下载后的快速运行（Python 3.12）
+
+企业 Agentic RAG 平台的第三子系统，核心调用关系为质量卫士 → 问答大脑 → 知识中枢。本版本保留第一次迭代闭环，新增批量导入导出、多场景标注、数据集冻结版本、失败重试、独立 LLM 裁判、坏例归因和 ECharts 看板。
+
+## 启动
+
+需要 Python 3.12。发布包内包含已构建前端，新环境在项目根目录执行：
 
 ```powershell
 python -m venv .venv
@@ -11,95 +17,45 @@ python -m venv .venv
 .venv/Scripts/python.exe run.py
 ```
 
-首次运行自行设置 admin 密码，然后访问 http://127.0.0.1:8020/ 。因为已包含 frontend/dist，上述路径不需要 Node.js；只有修改或重新构建前端时才需要 npm ci 和 npm run build。
+首次运行设置 admin 密码，打开 http://127.0.0.1:8020/ 。当前工作区已安装依赖，可执行 ./start.ps1 或 ./start-background.ps1。后台方式首次随机生成密码，保存在本机 data/initial-login.txt；已有账号不会重置。
 
-上传步骤见 [GitHub上传说明](docs/GitHub上传说明.md)。网页上传失败时，可双击 upload-release1.cmd，通过 Git 上传至预设的 CCL-0218/knowledge-agentic-rag-quality-guard 仓库；只有运行该脚本才会发起上传。
+本地默认 SQLite；启动仅新增 R2 表，不删除旧账号、样例和任务。升级前建议备份 data。MySQL 部署复制 .env.example 为 .env、替换示例密码与 JWT 密钥后，在 Docker Desktop 已运行时执行 docker compose up -d --build。本次未实机验证 MySQL 容器。必须单进程 workers=1，重启后未完成任务记为 interrupted，不自动续跑。
 
+## 使用流程
 
-根据《T3故事地图-质量卫士》和《T3任务发布概述》，实现 Release 1 的 US01/02/04/05/07/11/12/13/16，形成「数据集 → 问答采集 → 检索指标 → 报告」闭环。
+用户提供的 files.rar 已整理成64条业务资料标准题草稿，可点击“载入业务资料标准题集（64题）”。11份业务原件、兼容第一组的入库包、原文证据和对齐表位于 corpora/guanglian-v1。每条可回答题保留可复核引文，真实检索片段 UUID 尚待第一组入库后对齐；未对齐不会产生虚假的检索评分。详情见 corpora/guanglian-v1/README.md。
 
-## 本地启动
+1. 新建数据集，下载 CSV/JSON 模板，批量导入样例。非法行不入库，返回错误行号；重复编号或问题与前一问组合不覆盖。也支持 JSONL。
+2. 标注正向、多跳、边界拒答和指代消解；多跳可关联跨文档证据；保存完整 history、前一问和标注依据。
+3. 冻结数据集版本。冻结内容只读，可以复制成新草稿；任务绑定具体版本，不选择时自动冻结当前草稿。
+4. 在服务接入中按需配置独立 LLM 裁判，填写真实模型名、OpenAI 兼容基础地址和可选密钥，选择固定模板并启用。创建任务时勾选裁判即可。
+5. 查看四项指标、有效样本数、拒答统计和单题证据；按场景/指标阈值筛选坏例，保存人工归因。
+6. 问答执行或裁判失败可单独重试，生成关联子任务，原失败记录不变。裁判重试复用原回答和上下文，不重新调用问答。
+7. 看板展示四项雷达、同口径历史趋势、场景或参数快照对比，点击下钻任务；导出 JSON/Word 报告。
 
-已构建的页面在 `frontend/dist`，由 FastAPI 同源提供，不需要单独启动前端。
+## 不接第二组也能开发验证
 
-在本目录执行 `./start.ps1`。脚本优先使用本项目虚拟环境，也支持当前工作区父目录已安装好的 `.venv`。首次启动会提示设置 admin 密码，不内置通用管理员密码。打开 http://127.0.0.1:8020，接口文档 http://127.0.0.1:8020/docs。
+内置回放支持原 50 条教学题，另有 R2 六题四场景原创教学集，含故意的漏答、误答和超时。所有教学结果只验证功能，不代表线上质量；未录制请求记录失败，不伪造答案。R2 不同 K/重排组合也只是接口样例，不能当作调参收益。
 
-如果希望关闭终端后网页仍可访问，可执行 `./start-background.ps1`。该方式在后台启动服务；数据库没有账号时自动生成随机 admin 密码，写入本机 `data/initial-login.txt`。已有账号时不会重置密码。电脑重启后需再次执行启动脚本。后台日志位于 `data/service.stderr.log` 和 `data/service.stdout.log`。
+问答契约仍是第二组 v0.3，POST /api/evaluation/query 只发送 kb_id、question、top_k、rerank_enabled、previous_question。该接口只支持前一问；完整 history 可以标注和导出，但超过一条消息或含助手消息时，执行明确记录 upstream_history_unsupported，不静默丢失上下文。真正多轮执行需第二组扩展契约。
 
-新环境安装：
+## 裁判与指标口径
 
-```powershell
-python -m venv .venv
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-cd frontend
-npm ci
-npm run build
-cd ..
-.venv/Scripts/python.exe run.py
-```
+- 调用 {base_url}/chat/completions，固定模型、模板全文、模板 SHA-256、temperature=0 和版本说明；固定参数不保证云端严格确定性。
+- Faithfulness 依据最后一轮实际 contexts 检查证据支持；Relevancy 结合问题和历史判断切题。参考答案辅助理解问题，不替代实际生成上下文。
+- 严格校验两项 0—1 分及中文理由，保存原始输出。格式错误、超时、截断、无上下文等记 unknown；拒答和故障单列；缺分不写为零、不进入正常均值。
+- 裁判默认未启用。没有真实模型配置时生成指标保持未评分，雷达图不把缺失值画成 0。四项等权均值仅供分析，不作上线门禁判断。
+- 检索用首轮 retrieved，按 rank 排序，以 (doc_id, chunk_id) 去重取前 K 条。Precision 分母固定 K，contexts 和 citations 单独保留。
+- 拒答率依据 expected_refusal 与 response.status，是契约级统计，仍需人工复核文本。低 Precision 不能直接证明错排，自动标签仅为排查线索。
+- 重试子集不进入全量趋势；不同指标显示各自有效分母。参数分组只是展示历史快照，不等于控制变量实验。
+- 密钥加密保存，响应和报告脱敏。data、artifacts、.env 不应提交 GitHub。
 
-开发界面可在 frontend 运行 `npm run dev`（5176 端口），将 `/api` 代理到 8020。后端静态页面是在进程启动时检测的，首次构建页面后需重启后端。
+## 验证与限制
 
-## MySQL 部署
+后端运行 python -m pytest -q；前端在 frontend 中 npm ci、npm run build。浏览器验收 scripts/verify_r2_server.py + frontend/browser-r2-smoke.mjs 使用独立测试库、本机 Chrome 与协议桩。桩分数明确标注为固定测试值，不是 LLM 评分，也不写入正式库。
 
-交付数据库方案是 MySQL 8.4 + SQLAlchemy。为无需外部服务即可演示，本地未设置 DATABASE_URL 时使用 SQLite；网页健康接口可查看实际数据库类型。SQLite 不等同于已完成 MySQL 实机验证。
+尚未提供真实裁判凭证和第二组正式服务，因此仅验证程序功能与协议，不声称完成真实模型效果验收。DOCX 已验证结构、下载与重复导出一致性；环境缺少 LibreOffice，分页和字体仍需人工复核。
 
-复制 `.env.example` 为 `.env`，替换所有示例密码与 JWT 密钥，启动 Docker Desktop 后执行：
+R3 保留范围：控制变量调参、推荐参数、质量门禁、定时回归、通知和只读分享。
 
-```powershell
-docker compose up -d --build
-```
-
-业务数据保存在 quality-mysql 数据卷，连接密钥的加密密钥保存在 quality-config 数据卷，两者需一起备份。不要删除数据卷后期望保留历史记录。直接连接已有 MySQL 时先创建 utf8mb4 数据库，再在启动终端设置 DATABASE_URL（mysql+pymysql://...）。数据库结构在首次启动创建，不扫描或修改其他系统数据库。
-
-本版本采用单进程服务与进程内任务队列，启动参数必须 workers=1。服务重启会把未完成任务标为 interrupted；不会静默当作已完成，也不自动重放。多实例、可靠队列和失败样例重试属于后续迭代。
-
-## 操作演示
-
-1. 设置 admin 密码并登录。点击「加载教学样例」，将第二组 50 条金标按 hr / fixture 分为两个数据集。
-2. 在「服务接入」发送默认测试问题，查看最近请求与完整响应。内置回放不需要另起 replay.py 服务。
-3. 查看数据集，编辑标准答案或录入新样例。可手工添加文档/片段 ID，也可配置知识中枢地址，从知识库、文档、子块列表检索并选择证据。
-4. 创建评测，记录问答大脑版本、实际索引版本、top-k 和重排开关。离线模式须确认教学数据说明。
-5. 查看任务进度、两项检索均值、场景分组以及逐题回答、命中与遗漏证据。
-6. 完成后导出 JSON 或 Word 报告。修改或删除原数据集，不会改变已提交任务的输入快照和历史报告。
-7. 管理员可创建评测工程师和业务方账号。工程师可查看数据集、测试连接和执行评测；业务方只读任务及报告；二者不能修改数据集或服务配置。
-
-## 对接第二组
-
-实际调用契约为第二组交付包 v0.3，而不是故事地图中的简化字段草案。
-
-- POST `{base_url}/api/evaluation/query`，JSON 仅发送 kb_id、question、top_k（1—20）、rerank_enabled、previous_question；使用独立评测 Bearer 令牌。
-- 不发送标准答案、参考片段或 chunk_size。chunk_size 仅作为已有索引配置记录，修改它不会创建新切分索引；实际调整需第一组配合。
-- cited_chunk_ids 从 citations 提取用于展示；检索评分严格使用首轮 attempts[0].retrieved，按 rank 排序，以 (doc_id, chunk_id) 去重后取前 K 条。Recall 分母为金标数，Precision 分母固定为 K，不足 K 条也不改分母。
-- 拒答题检索指标为 null，故障为 null；故障单独统计，不污染均值。有金标但被系统拒答的题仍可评价实际首轮检索。预期拒答样例与正常样例分开记录。
-- 多轮补查不并入首轮检索成绩。原始 attempts、最终 contexts、citations、耗时与状态完整保存，以供第二迭代裁判使用。
-- 教学库 ID（hr-19 等）不能与第一组 UUID 混用；实际服务的 kb_id 为授权别名，知识中枢片段选择使用其真实知识库 UUID。双方需先确认映射关系。
-- 离线回放只支持已经录制的问题、知识库和参数组合；未录制请求记录为单题失败。现有 K×重排样例只覆盖 E01，不能据此推断全量数据集调参结论。
-- HTTP 模式兼容外部 replay.py；实际接口开关、地址、令牌、授权库和新增参数是否已合入，需第二组现场确认。
-
-## 指标与报告边界
-
-Release 1 不调用 LLM 裁判，不生成 Faithfulness / Relevancy 伪分数，不判断上线通过与否。报告相应字段为 null，Word 显示未启用。temperature=0 本身也不能保证云端 LLM 严格确定性，后续需记录裁判版本与原始输出。
-
-每个任务提交时保存完整数据集内容、SHA-256 输入快照标识、版本说明、参数、调用配置。该快照用于 R1 可追溯，不能替代 Release 2 的用户可操作冻结/复制版本功能。记录模型与索引版本由使用者如实填写，系统不能自动验证上游版本没有变化。
-
-完成任务重复导出 JSON / DOCX 内容稳定；报告不含上游令牌。凭据加密存储；本地 JWT 与加密密钥首次启动随机生成，存放在 data 目录。管理员登录密码使用加盐 PBKDF2；JWT 有效期 8 小时。
-
-本地界面默认仅监听 127.0.0.1，不支持公开用户注册。部署到公网还需 HTTPS、反向代理限流与运维配置。
-
-## 验证
-
-```powershell
-.venv/Scripts/python.exe -m pytest -q
-cd frontend
-npm run build
-```
-
-测试覆盖权限、输入校验、配置密钥脱敏、首轮指标与复合证据 ID、50 条离线结果、单条故障隔离、任务输入快照、删除后报告保留及重复导出一致性。测试数据库与正式数据隔离。
-
-## 后续迭代
-
-- Release 2：通用 CSV/JSON 导入导出、多跳与多轮标注完善、失败重试、数据集冻结版本、LLM 裁判、坏例归因、ECharts 看板。
-- Release 3：控制变量实验、参数推荐、质量门禁、定时评测和报告分享。
-
-详见 `docs/Release1验收清单.md` 与自动生成 OpenAPI `/openapi.json`。
+接口与故事验收见 docs/Release2_API.md、docs/Release2验收清单.md；运行后 /docs 可查看完整 OpenAPI。R1 GitHub 上传目录保留不变，本次未自动推送代码。
