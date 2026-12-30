@@ -1,6 +1,0 @@
-.gate-badge{display:inline-block;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
-.gate-pass .gate-badge{background:#e7f5ea;color:#2c7a4b}
-.gate-fail .gate-badge{background:#fdecea;color:#b13a2c}
-.gate-inconclusive .gate-badge{background:#fbf4e2;color:#8c6a22}
-.gate-disabled .gate-badge{background:#eef1ee;color:#6f7c73}
-.gate-reasons{margin:8px 0 0;padding-left:20px;font-size:12px;color:#77847c}
