@@ -2,7 +2,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text, create_engine
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +73,7 @@ class Evaluation(Base):
     progress: Mapped[int] = mapped_column(Integer, default=0)
     snapshot: Mapped[dict] = mapped_column(JSON)
     summary: Mapped[dict] = mapped_column(JSON, default=dict)
+    gate: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class Result(Base):
@@ -105,6 +106,85 @@ class Annotation(Base):
     note: Mapped[str] = mapped_column(Text, default="")
     actor: Mapped[str] = mapped_column(String(80))
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class Experiment(Base):
+    __tablename__ = "experiments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    baseline_task_id: Mapped[int] = mapped_column(Integer)
+    variable: Mapped[str] = mapped_column(String(32))
+    snapshot: Mapped[dict] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(24), default="queued")
+    conclusion: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class RegressionSchedule(Base):
+    """Single-process UTC regression plan bound to immutable run snapshots."""
+    __tablename__ = "regression_schedules"
+    __table_args__ = {"sqlite_autoincrement": True}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    dataset_id: Mapped[int] = mapped_column(Integer, index=True)
+    dataset_name: Mapped[str] = mapped_column(String(100), default="")
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    frequency: Mapped[str] = mapped_column(String(16))
+    day_of_week: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    hour: Mapped[int] = mapped_column(Integer)
+    minute: Mapped[int] = mapped_column(Integer)
+    # Kept for compatibility with the early R3 schema draft.
+    time_utc: Mapped[str | None] = mapped_column(String(5), nullable=True)
+    version_id: Mapped[int] = mapped_column(Integer)
+    version_label: Mapped[str] = mapped_column(String(100), default="")
+    version_digest: Mapped[str] = mapped_column(String(64), default="")
+    case_count: Mapped[int] = mapped_column(Integer, default=0)
+    parameters: Mapped[dict] = mapped_column(JSON)
+    last_task_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_run_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    next_run_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
+    last_window: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_status: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    last_gate_status: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    disabled_reason: Mapped[str] = mapped_column(Text, default="")
+    judge_snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    source_snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    fixture_acknowledged: Mapped[bool] = mapped_column(Boolean, default=False)
+    index_mapping: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    gate_snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+    __table_args__ = {"sqlite_autoincrement": True}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    # username is retained for compatibility with the first R3 draft.
+    username: Mapped[str] = mapped_column(String(80), index=True)
+    recipient: Mapped[str] = mapped_column(String(80), index=True)
+    kind: Mapped[str] = mapped_column(String(40))
+    title: Mapped[str] = mapped_column(String(200))
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    event_key: Mapped[str | None] = mapped_column(String(220), unique=True, nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, index=True)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class ShareLink(Base):
+    __tablename__ = "share_links"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    evaluation_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    scope: Mapped[str] = mapped_column(String(20), default="task")
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    revoked_by: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
 def next_dataset_id(db):

@@ -2,7 +2,7 @@ import re
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_validator
 
 SCENARIOS = ("positive", "multihop", "refusal", "coreference")
 
@@ -110,6 +110,20 @@ class CaseIn(Input):
         return self
 
 
+class IndexBinding(Input):
+    kb_id: str = Field(min_length=1, max_length=80)
+    index_revision: str = Field(min_length=1, max_length=200)
+    chunk_size: int = Field(ge=1, le=10000)
+    chunk_size_unit: Literal["characters", "tokens"]
+    confirmation: str = Field(min_length=1, max_length=300)
+
+
+class IndexMapping(Input):
+    kb_id: str = Field(min_length=1, max_length=80)
+    index_revision: str = Field(min_length=1, max_length=200)
+    references_by_case: dict[str, list[Reference]]
+
+
 class ConfigIn(Input):
     mode: Literal["fixture", "http"] = "fixture"
     base_url: str = "http://127.0.0.1:8765"
@@ -118,6 +132,8 @@ class ConfigIn(Input):
     concurrency: int = Field(default=2, ge=1, le=8)
     requests_per_second: float = Field(default=2, ge=0.1, le=20)
     knowledge_base_url: str = "http://127.0.0.1:8010"
+    authorized_kb_ids: list[str] = Field(default_factory=list, max_length=100)
+    index_bindings: list[IndexBinding] = Field(default_factory=list, max_length=100)
 
     @field_validator("base_url", "knowledge_base_url")
     @classmethod
@@ -149,6 +165,7 @@ class TaskIn(Input):
     acknowledge_fixture: bool = False
     version_id: int | None = None
     judge_enabled: bool = False
+    index_mapping: IndexMapping | None = None
 
     @model_validator(mode="after")
     def chunk_units(self):
@@ -210,4 +227,104 @@ class AnnotationIn(Input):
     note: str = Field(default="", max_length=3000)
 
 
+class GateConfigIn(Input):
+    """R3 US21: four required metric thresholds, no implicit sample thresholds."""
+    enabled: bool = False
+    thresholds: dict[str, float] = Field(default_factory=dict)
+    minimum_scored_samples: int = Field(default=1, ge=1, le=100000)
+
+    @field_validator("thresholds")
+    @classmethod
+    def threshold_range(cls, value):
+        for key, score in value.items():
+            if key not in ("recall", "precision", "faithfulness", "relevancy"):
+                raise ValueError("门禁指标仅支持 recall、precision、faithfulness、relevancy")
+            if not 0 <= score <= 1:
+                raise ValueError("门禁阈值必须在 0—1 之间")
+        return value
+
+    @model_validator(mode="after")
+    def valid_metrics(self):
+        required = {"recall", "precision", "faithfulness", "relevancy"}
+        if self.enabled and set(self.thresholds) != required:
+            raise ValueError("门禁必须为四项指标分别设置阈值")
+        return self
+
+
+class ArchiveQueryIn(Input):
+    dataset_id: int | None = Field(default=None, ge=1)
+    version_id: int | None = Field(default=None, ge=1)
+    start: str | None = None
+    end: str | None = None
+    gate_status: Literal["pass", "fail", "inconclusive", "disabled"] | None = None
+    task_status: Literal["queued", "running", "completed", "completed_with_errors", "failed", "interrupted"] | None = None
+    limit: int = Field(default=20, ge=1, le=100)
+    offset: int = Field(default=0, ge=0)
+
+
+class ExperimentVariantIn(Input):
+    label: str = Field(min_length=1, max_length=100)
+    value: StrictInt | StrictBool = 0
+    index_revision: str = Field(default="", max_length=200)
+    chunk_size_unit: Literal["characters", "tokens"] = "characters"
+    kb_id: str = Field(default="", max_length=80)
+    reference_mapping: dict[str, list[Reference]] = Field(default_factory=dict, max_length=5000)
+
+
+class ExperimentIn(Input):
+    name: str = Field(min_length=1, max_length=120)
+    baseline_task_id: int
+    variable: Literal["top_k", "rerank_enabled", "chunk_size"]
+    variants: list[ExperimentVariantIn] = Field(min_length=1, max_length=12)
+    rationale: str = Field(default="", max_length=3000)
+
+    @model_validator(mode="after")
+    def distinct(self):
+        if len({v.label for v in self.variants}) != len(self.variants):
+            raise ValueError("实验组名称不能重复")
+        values = [json_value(v.value) for v in self.variants]
+        if len(set(values)) != len(values):
+            raise ValueError("实验组参数值不能重复")
+        return self
+
+
+def json_value(value):
+    return str(value)
+
+
+class ExperimentConclusionIn(Input):
+    recommendation: str = Field(min_length=1, max_length=120)
+    conclusion: str = Field(min_length=1, max_length=5000)
+    limitations: str = Field(default="", max_length=3000)
+
+
+class ScheduleIn(TaskIn):
+    name: str = Field(min_length=1, max_length=120)
+    version_id: int = Field(gt=0)
+    frequency: Literal["daily", "weekly"] = "daily"
+    day_of_week: int | None = Field(default=None, ge=0, le=6)
+    hour: int = Field(ge=0, le=23)
+    minute: int = Field(ge=0, le=59)
+    enabled: bool = True
+
+    @model_validator(mode="after")
+    def schedule_time(self):
+        if self.frequency == "weekly" and self.day_of_week is None:
+            raise ValueError("每周计划必须填写 day_of_week（0=周一，6=周日）")
+        if self.frequency == "daily" and self.day_of_week is not None:
+            raise ValueError("每日计划不应填写 day_of_week")
+        return self
+
+
+class ScheduleToggleIn(Input):
+    enabled: bool
+
+
+class ShareIn(Input):
+    evaluation_id: int
+    expires_hours: int = Field(default=72, ge=1, le=720)
+
+
 CaseIn.model_rebuild()
+ConfigIn.model_rebuild()
+TaskIn.model_rebuild()

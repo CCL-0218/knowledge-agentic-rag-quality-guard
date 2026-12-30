@@ -11,6 +11,7 @@ from sqlalchemy.exc import IntegrityError
 
 from . import judge, runner, transfers
 from .db import Annotation, Case, Dataset, DatasetVersion, Evaluation, Result, Session, Setting, now, next_dataset_id
+from .gate import gate_of
 from .metrics import FAULTS, bad_reasons
 from .schemas import AnnotationIn, CaseIn, CopyVersionIn, FreezeIn, ImportIn, JudgeConfigIn, RetryIn
 from .security import CIPHER, audit, roles
@@ -292,7 +293,7 @@ def dashboard(dataset_id: int | None = None, version_id: int | None = None, star
                 "judge_identity": judge.safe_config(t.snapshot.get("judge", {})),
                 "source": t.snapshot["connection"]["mode"], "summary": t.summary,
                 "quality_score": sum(t.summary[m] for m in metrics) / 4 if all(t.summary.get(m) is not None for m in metrics) else None,
-                "gate_status": "not_enabled_release_2"}
+                "gate_status": gate_of(t)["status"], "gate": gate_of(t)}
     points = [point(t) for t in tasks]
     return {"points": points, "latest": points[-1] if points else None,
             "note": "趋势按任务展示；比较需固定数据版本、参数和裁判。重试子集不进入趋势；缺失分数保留 null。R2 不判上线门禁。"}

@@ -24,11 +24,35 @@ def docx_report(report):
     d.add_heading("质量卫士 · 质量评估报告", 0)
     d.add_paragraph(f"任务 #{report['id']}    状态：{report['status']}    创建时间：{report['created_at']} UTC")
     snap, summary = report["snapshot"], report["summary"]
-    d.add_paragraph("缺失、未配置或失败的裁判评分为未知，不计零分。本次结果不构成上线门禁结论。裁判分数为模型判断，需结合证据复核。")
+    d.add_paragraph("缺失、未配置或失败的裁判评分为未知，不计零分。裁判分数为模型判断，需结合证据复核。")
+    gate = report.get("gate") or {}
+    gate_label = {"pass": "通过（pass）", "fail": "未通过（fail）", "inconclusive": "无法判定（inconclusive）", "disabled": "未启用（disabled）"}.get(gate.get("status"), "旧版未评估（disabled）")
+    d.add_heading("质量门禁结论", 1)
+    d.add_paragraph(f"门禁状态：{gate_label}；判定时间：{gate.get('evaluated_at') or '无'}；配置版本：{gate.get('config_version') if gate.get('config_version') is not None else '旧版无快照'}。")
+    thresholds = gate.get("thresholds") or {}
+    metrics = gate.get("metrics") or {}
+    denominators = gate.get("denominators") or {}
+    def fmt(v):
+        return "不适用 / 未启用" if v is None else f"{v:.4f}"
+    gtable = d.add_table(rows=1, cols=5)
+    gtable.style = "Table Grid"
+    for c, text in zip(gtable.rows[0].cells, ("指标", "实测值", "阈值", "有效分母", "判定")):
+        c.text = text
+    for m, title in (("recall", "Recall"), ("precision", "Precision"), ("faithfulness", "Faithfulness"), ("relevancy", "Relevancy")):
+        cells = gtable.add_row().cells
+        value, thr = metrics.get(m), thresholds.get(m)
+        cells[0].text = title
+        cells[1].text = fmt(value)
+        cells[2].text = fmt(thr)
+        cells[3].text = str(denominators.get(m, 0))
+        cells[4].text = "未知" if value is None else ("低于阈值" if thr is not None and value < thr else "达标")
+    d.add_paragraph(f"最低有效样本数：{gate.get('minimum_scored_samples') if gate.get('minimum_scored_samples') is not None else '无快照'}。判定说明：{'；'.join(gate.get('reasons') or [])}。")
+    if gate.get("legacy"):
+        d.add_paragraph("该任务为旧 R2 任务，创建时无门禁配置快照，因此显示未启用 / 旧版未评估，不补判历史结论。")
     if snap.get("retry"):
         d.add_paragraph(f"本报告仅包含失败重试子集；原任务 #{snap['retry']['parent_task_id']}，不可与全量任务直接比较均分。")
     if snap.get("frozen_version"):
-        d.add_paragraph(f"冻结版本：{snap['frozen_version']['label']}（#{snap['frozen_version']['id']}）；输入快照：{snap['dataset_version']}")
+        d.add_paragraph(f"冻结版本：{snap['frozen_version'].get('label')}（#{snap['frozen_version'].get('id')}）；输入快照：{snap['dataset_version']}")
     if snap.get("judge", {}).get("enabled"):
         j = snap["judge"]
         d.add_paragraph(f"裁判：{j.get('model')}；服务版本说明：{j.get('provider_revision')}；提示词：{j.get('prompt_version')}；temperature=0。固定参数不保证供应商返回严格确定。")
@@ -43,8 +67,6 @@ def docx_report(report):
     table.style = "Table Grid"
     for c, text in zip(table.rows[0].cells, ("分组", "Recall@k", "Precision@k", "Faithfulness", "Relevancy")):
         c.text = text
-    def fmt(v):
-        return "不适用 / 未启用" if v is None else f"{v:.4f}"
     for name, values in [("总体", summary), *summary.get("scenarios", {}).items()]:
         cells = table.add_row().cells
         cells[0].text, cells[1].text, cells[2].text = name, fmt(values.get("recall")), fmt(values.get("precision"))

@@ -1,4 +1,3 @@
-import asyncio
 import copy
 import json
 from pathlib import Path
@@ -8,6 +7,7 @@ import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 from .security import CIPHER
+from .schemas import QueryIn
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 
@@ -42,6 +42,14 @@ class BrainResponse(BaseModel):
     attempts: list[Attempt]
     citations: list[Context]
     latency_ms: int | None = Field(default=None, ge=0)
+    cause: str
+    retries: int = Field(ge=0)
+    trace: list[str]
+    search: str | None
+    generation: str | None
+    model: str | None
+    token_usage: int | None = Field(ge=0)
+    extract_chars: int | None = Field(ge=0)
 
 
 def key(body):
@@ -61,6 +69,10 @@ def fixture(body):
 
 
 async def query(config, body):
+    try:
+        body = QueryIn.model_validate(body).model_dump()
+    except ValidationError:
+        raise ValueError("问答请求字段不符合 v0.3 契约") from None
     started = perf_counter()
     if config["mode"] == "fixture":
         response = fixture(body)
@@ -74,16 +86,16 @@ async def query(config, body):
                 r.raise_for_status()
                 response = r.json()
         except httpx.TimeoutException:
-            raise TimeoutError("问答大脑请求超时")
+            raise TimeoutError("问答大脑请求超时") from None
         except httpx.HTTPStatusError as exc:
-            raise ValueError(f"问答大脑 HTTP {exc.response.status_code}，请检查接口启用状态、令牌和授权库")
+            raise ValueError(f"问答大脑 HTTP {exc.response.status_code}，请检查接口启用状态、令牌和授权库") from None
         except (httpx.HTTPError, json.JSONDecodeError):
-            raise ValueError("问答大脑连接失败或响应不是 JSON")
+            raise ValueError("问答大脑连接失败或响应不是 JSON") from None
         source = "http；以返回的 search/generation/model 为准"
     try:
         parsed = BrainResponse.model_validate(response)
     except ValidationError:
-        raise ValueError("问答大脑响应字段不符合 v0.3 契约")
+        raise ValueError("问答大脑响应字段不符合 v0.3 契约") from None
     if parsed.status not in {"answered", "refused", "timeout", "unavailable", "budget", "interrupted"}:
         raise ValueError("问答大脑返回未知状态")
     if (parsed.kb_id, parsed.question, parsed.top_k, parsed.rerank_enabled, parsed.previous_question) != key(body):
@@ -93,4 +105,6 @@ async def query(config, body):
         raise ValueError("已回答结果缺少回答或检索轨迹")
     # Keep the original response, including trace and stage ranks.
     return {"request": body, "response": response, "cited_chunk_ids": [c.chunk_id for c in parsed.citations],
+            "first_retrieved": copy.deepcopy(response["attempts"][0].get("retrieved", [])) if parsed.attempts else [],
+            "final_contexts": copy.deepcopy(response["attempts"][-1].get("contexts", [])) if parsed.attempts else [],
             "source": source, "client_elapsed_ms": round((perf_counter() - started) * 1000)}

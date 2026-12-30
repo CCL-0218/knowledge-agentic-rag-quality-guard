@@ -1,0 +1,9 @@
+.nav-count{display:inline-flex;min-width:18px;height:18px;padding:0 5px;margin-left:auto;align-items:center;justify-content:center;border-radius:999px;background:#d9efe4;color:#1d5c42;font-size:11px;font-weight:700;line-height:1}
+.notification-list{display:grid;gap:12px;margin-top:18px}
+.notification-item{border:1px solid #dfe8df;border-radius:14px;padding:16px 18px;background:#fff}
+.notification-item.unread{border-left:4px solid #367659;background:#f7fbf8}
+.notification-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.notification-item p{margin:10px 0 6px;color:#425247}
+.notification-item .actions{margin-top:10px}
+.notification-item + .notification-item{margin-top:0}
+@media(max-width:860px){.notification-heading{align-items:flex-start}.notification-item{padding:14px}}

@@ -8,14 +8,20 @@ from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 
-from . import adapter, runner, judge
+from . import adapter, runner, judge, gate, scheduler
 from .release2 import freeze, version_dict, version_lock, router as release2_router
 from .corpus import router as corpus_router
+from .experiments import router as experiments_router
+from .gate import router as gate_router, ensure_schema
+from .archive import router as archive_router
+from .r3_api import router as r3_router
+from .r3_experiments import router as frozen_evaluation_router
+from .release3 import router as release3_router, ensure_schema as ensure_share_schema
 from .db import Audit, Base, Case, Dataset, DatasetVersion, Evaluation, Result, Session, Setting, User, engine, now, next_dataset_id
 from .report import docx_report
 from .schemas import CaseIn, ConfigIn, DatasetIn, Login, QueryIn, TaskIn, UserIn
@@ -30,17 +36,25 @@ READ = roles("admin", "engineer", "business")
 @asynccontextmanager
 async def lifespan(app):
     Base.metadata.create_all(engine)
+    ensure_schema(engine)
+    ensure_share_schema()
     with Session.begin() as db:
         for task in db.scalars(select(Evaluation).where(Evaluation.status.in_(["queued", "running"]))):
             task.status = "interrupted"
             task.completed_at = now()
+            task.gate = gate.evaluate(task.snapshot or {}, task.summary or {}, task.status)
         if not db.scalar(select(User).limit(1)):
             password = os.getenv("BOOTSTRAP_ADMIN_PASSWORD", "")
             if len(password) >= 10:
                 db.add(User(username=os.getenv("BOOTSTRAP_ADMIN_USERNAME", "admin"), password=password_hash(password), role="admin"))
             else:
                 raise RuntimeError("首次启动需要 BOOTSTRAP_ADMIN_PASSWORD（至少 10 位）；本地请使用 python run.py 交互设置")
-    yield
+    scheduler.recover_after_restart()
+    scheduler.start()
+    try:
+        yield
+    finally:
+        await scheduler.stop()
 
 
 app = FastAPI(title="质量卫士 Release 2", version="2.0.0", lifespan=lifespan)
@@ -89,7 +103,7 @@ def task_dict(task):
     return {"id": task.id, "dataset_id": task.dataset_id, "created_by": task.created_by,
             "created_at": task.created_at.isoformat(), "completed_at": task.completed_at.isoformat() if task.completed_at else None,
             "status": task.status, "progress": task.progress, "total": len(snap["cases"]),
-            "snapshot": snap, "summary": task.summary}
+            "snapshot": snap, "summary": task.summary, "gate": gate.gate_of(task)}
 
 
 @app.get("/api/health")
@@ -171,6 +185,8 @@ async def config_test(body: QueryIn, user=Depends(EXECUTE)):
         else:
             db.add(Setting(id=2, payload=saved))
     audit(user.username, "connection.test", "success" if saved["ok"] else "failed")
+    if not saved["ok"] and config["mode"] == "http":
+        return JSONResponse(saved, status_code=502)
     return saved
 
 
@@ -349,40 +365,8 @@ def demo_load(user=Depends(ADMIN)):
 
 @app.post("/api/evaluations", status_code=202)
 def task_add(body: TaskIn, user=Depends(EXECUTE)):
-    config = connection()
-    if config["mode"] == "fixture" and not body.acknowledge_fixture:
-        raise HTTPException(422, "请明确确认：离线教学回放不代表线上模型质量")
-    judge_config = judge.snapshot(judge.config()) if body.judge_enabled else {"enabled": False}
-    if body.judge_enabled and not judge_config.get("enabled"):
-        raise HTTPException(422, "请先在裁判配置中启用并保存实际模型；未配置时不会生成评分")
-    with version_lock, Session.begin() as db:
-        ds = get_or_404(db, Dataset, body.dataset_id)
-        frozen = get_or_404(db, DatasetVersion, body.version_id) if body.version_id else freeze(db, ds, user.username, reuse=True)
-        if frozen.dataset_id != ds.id:
-            raise HTTPException(422, "冻结版本不属于所选数据集")
-        cases = frozen.payload["cases"]
-        if not cases:
-            raise HTTPException(422, "数据集没有样例")
-        if any(c.get("reference_status") == "source_only" for c in cases):
-            raise HTTPException(422, "此版本仍有待对齐的原文证据；先绑定第一组实际文档/子块 UUID，核对拒答覆盖范围并冻结新版本，再创建真实评测。原文定位编号不能计算检索分数。")
-        if any(c.get("source_corpus_id") == "guanglian-v1" for c in cases) and config["mode"] == "fixture":
-            raise HTTPException(422, "业务资料题集未录制问答结果；请对接真实问答服务，不使用教学回放冒充评测。")
-        dataset = frozen.payload["dataset"]
-        parameters = body.model_dump(exclude={"dataset_id", "acknowledge_fixture", "version_id"})
-        if body.judge_enabled:
-            parameters.update(judge_model=judge_config["model"], judge_prompt=judge_config["prompt_version"])
-        snapshot = {"release": 2, "dataset": dataset, "dataset_version": frozen.digest, "cases": cases,
-                    "frozen_version": version_dict(frozen), "judge": judge_config,
-                    "parameters": parameters, "connection": config,
-                    "metric_contract": "group2-v0.3-first-attempt-pair-precision-denominator-k",
-                    "chunk_size_policy": "仅记录已有索引配置，不发送给问答接口；更改数值不会重建索引"}
-        task = Evaluation(dataset_id=ds.id, created_by=user.username, snapshot=snapshot)
-        db.add(task)
-        db.flush()
-        task_id = task.id
-    audit(user.username, "evaluation.create", str(task_id))
-    runner.schedule(task_id)
-    return {"task_id": task_id, "status": "queued"}
+    from .r3_experiments import create_evaluation
+    return create_evaluation(body, user.username, connection(), judge.config())
 
 
 @app.get("/api/evaluations")
@@ -416,6 +400,7 @@ def report_get(id: int, format: str = Query("json", pattern="^(json|docx)$"), us
     if data["status"] not in ("completed", "completed_with_errors"):
         raise HTTPException(409, "任务尚未完成，不能导出正式报告")
     audit(user.username, "report.export", f"{id}:{format}")
+    audit(user.username, "archive.export", f"{id}:{format}:{data['gate']['status']}")
     if format == "docx":
         return Response(docx_report(data), media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", headers={"Content-Disposition": f'attachment; filename="quality-report-{id}.docx"'})
     return Response(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2), media_type="application/json", headers={"Content-Disposition": f'attachment; filename="quality-report-{id}.json"'})
@@ -429,6 +414,12 @@ def audit_list(user=Depends(ADMIN)):
 
 app.include_router(release2_router)
 app.include_router(corpus_router)
+app.include_router(r3_router)
+app.include_router(experiments_router)
+app.include_router(gate_router)
+app.include_router(archive_router)
+app.include_router(frozen_evaluation_router)
+app.include_router(release3_router)
 
 STATIC = ROOT / "frontend" / "dist"
 if STATIC.exists():

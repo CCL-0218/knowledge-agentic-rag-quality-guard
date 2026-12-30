@@ -27,6 +27,6 @@
 - POST /api/evaluations/{id}/retry，body {"kind":"query|judge","result_ids":[]}：空数组重试所有对应失败项，非空只能选择本任务该类失败结果。202 返回新 task_id、parent_task_id 和样例数。原记录不改写；裁判重试复用答案/上下文。
 - GET /api/evaluations/{id}/bad-cases：支持 scenario、metric=any|recall|precision|faithfulness|relevancy、threshold=0—1、category。
 - PUT /api/evaluations/{id}/results/{result_id}/annotation，body {"category":"missed_retrieval|misranking|hallucination|over_refusal|false_answer|other|unclassified","note":"人工说明"}。
-- GET /api/dashboard：支持 dataset_id、version_id、start/end（YYYY-MM-DD），返回完整任务点、最新点、参数与裁判身份、指标有效数量、quality_score 和 gate_status=not_enabled_release_2。自动排除重试子集，缺分保留 null。
+- GET /api/dashboard：支持 dataset_id、version_id、start/end（YYYY-MM-DD），返回完整任务点、最新点、参数与裁判身份、指标有效数量、quality_score 和 R3 门禁状态（pass/fail/inconclusive/disabled）。自动排除重试子集，缺分保留 null；旧 R2 任务显示 disabled/legacy，不补判历史门禁。
 
 重试固定原始参数与裁判快照。如需变更模型或索引，请创建新任务。趋势按相同输入版本、参数、裁判和来源比较；参数分组仅展示，不自动推荐最优参数。

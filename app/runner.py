@@ -8,7 +8,7 @@ from sqlalchemy import select
 from .adapter import query
 from .db import Evaluation, Result, Session, now
 from .metrics import aggregate, retrieval_metrics
-from . import judge
+from . import gate, judge, notifications
 
 log = logging.getLogger(__name__)
 executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="evaluation")
@@ -28,6 +28,11 @@ def run(task_id):
             if task:
                 task.status = "failed"
                 task.completed_at = now()
+                task.gate = gate.evaluate(task.snapshot or {}, task.summary or {}, task.status)
+        try:
+            notifications.notify_evaluation_finished(task_id)
+        except Exception:
+            log.exception("Could not create evaluation notification %s", task_id)
 
 
 async def execute(task_id):
@@ -82,3 +87,10 @@ async def execute(task_id):
         task.summary = aggregate([r.payload for r in rows])
         task.status = "completed_with_errors" if task.summary["fault_count"] or task.summary.get("judge_unknown_count") else "completed"
         task.completed_at = now()
+        # Persist terminal status and its gate verdict atomically; readers never
+        # observe a completed task with a missing or later-recomputed decision.
+        task.gate = gate.evaluate(task.snapshot or {}, task.summary, task.status)
+    try:
+        notifications.notify_evaluation_finished(task_id)
+    except Exception:
+        log.exception("Could not create evaluation notification %s", task_id)
