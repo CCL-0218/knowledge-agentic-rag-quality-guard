@@ -12,14 +12,14 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import delete
 from app.main import app
-from app.db import Annotation, DatasetVersion, Audit, Case, Dataset, Evaluation, Experiment, Notification, RegressionSchedule, ShareLink, Result, Session, Setting, User, engine
+from app.db import CalibrationRun, Annotation, DatasetVersion, Audit, Case, Dataset, Evaluation, Experiment, Notification, RegressionSchedule, ShareLink, Result, Session, Setting, User, engine
 
 
 @pytest.fixture
 def client():
     with TestClient(app) as c:
         with Session.begin() as db:
-            for model in (ShareLink, Notification, RegressionSchedule, Annotation, Experiment, Result, Evaluation, DatasetVersion, Case, Dataset, Setting, Audit):
+            for model in (CalibrationRun, ShareLink, Notification, RegressionSchedule, Annotation, Experiment, Result, Evaluation, DatasetVersion, Case, Dataset, Setting, Audit):
                 db.execute(delete(model))
             db.execute(delete(User).where(User.username != "admin"))
         yield c

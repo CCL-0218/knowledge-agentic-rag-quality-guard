@@ -1,4 +1,6 @@
 import pytest
+import io
+from docx import Document
 
 from app import runner
 from app.db import Evaluation, Session
@@ -32,6 +34,26 @@ def mock_variant_query(monkeypatch, references):
                                  "retrieved": retrieved, "contexts": contexts}],
                              "citations": contexts}}
     monkeypatch.setattr(runner, "query", query)
+
+
+def test_experiment_word_report_contains_saved_conclusion_and_no_secret(client, admin, monkeypatch):
+    baseline = completed_baseline(client, admin, monkeypatch)
+    mock_variant_query(monkeypatch, baseline['snapshot']['cases'][0]['references'])
+    created = client.post('/api/experiments', headers=admin, json={
+        'name': '报告验收', 'baseline_task_id': baseline['id'], 'variable': 'top_k',
+        'variants': [{'label': 'K=3', 'value': 3}]}).json()
+    experiment_id = created['experiment_id']
+    saved = client.put(f'/api/experiments/{experiment_id}/conclusion', headers=admin,
+                      json={'recommendation': '暂不推荐', 'conclusion': '仅协议测试，尚无真实调优结论。',
+                            'limitations': '需真实模型验收。'})
+    assert saved.status_code == 200
+    exported = client.get(f'/api/experiments/{experiment_id}/report', headers=admin)
+    assert exported.status_code == 200
+    document = Document(io.BytesIO(exported.content))
+    text = '\n'.join(p.text for p in document.paragraphs)
+    assert '暂不推荐' in text and '仅协议测试' in text and '冻结版本摘要' in text
+    assert 'api_key_encrypted' not in text
+    assert client.get(f'/api/experiments/{experiment_id}/report').status_code == 401
 
 
 def test_top_k_experiment_runs_same_frozen_cases_and_saves_conclusion(client, admin, monkeypatch):

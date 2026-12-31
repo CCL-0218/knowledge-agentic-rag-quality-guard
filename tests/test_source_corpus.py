@@ -3,14 +3,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import pytest
-
 from app.corpus import ROOT, manifest
 from app.schemas import CaseIn
 from app.metrics import retrieval_metrics
 from test_release1 import ds, task_body
-
-pytestmark = pytest.mark.skipif(not (ROOT / "manifest.json").is_file(), reason="Optional private corpus is not included in the GitHub source release")
 
 
 def test_sources_and_every_quote_are_traceable():
