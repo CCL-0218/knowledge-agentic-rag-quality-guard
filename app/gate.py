@@ -26,6 +26,11 @@ from .schemas import GateConfigIn
 from .security import audit, roles
 
 METRICS = ("recall", "precision", "faithfulness", "relevancy")
+UNIFIED_METRICS = ('recall', 'faithfulness', 'relevancy')
+
+
+def required_metrics(cfg):
+    return UNIFIED_METRICS if cfg.get('policy') == 'unified_v2' else METRICS
 GATE_STATUSES = ("pass", "fail", "inconclusive", "disabled")
 SETTING_ID = 4
 LEGACY_NOTE = "旧版 R2 任务，创建时无门禁配置快照，未评估门禁；不伪造历史结论"
@@ -61,6 +66,9 @@ def config_snapshot(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     cfg = cfg or config()
     return {
         "enabled": bool(cfg.get("enabled")),
+        "policy": cfg.get('policy', 'four_metric_v1'),
+        "minimum_refusal_samples": cfg.get('minimum_refusal_samples', 5),
+        "refusal_correct_rate": cfg.get('refusal_correct_rate', .95),
         "thresholds": {m: cfg["thresholds"][m] for m in METRICS if m in cfg.get("thresholds", {})},
         "minimum_scored_samples": int(cfg.get("minimum_scored_samples", 1)),
         "config_version": int(cfg.get("config_version", 0)),
@@ -77,6 +85,9 @@ def gate_config_put(body: GateConfigIn, user=Depends(ADMIN)):
     old = config()
     payload = {
         "enabled": body.enabled,
+        "policy": body.policy,
+        "minimum_refusal_samples": body.minimum_refusal_samples,
+        "refusal_correct_rate": body.refusal_correct_rate,
         "thresholds": dict(body.thresholds),
         "minimum_scored_samples": body.minimum_scored_samples,
         "config_version": int(old.get("config_version", 0)) + 1,
@@ -142,6 +153,9 @@ def evaluate(snapshot: dict[str, Any], summary: dict[str, Any], status: str) -> 
         "minimum_scored_samples": cfg.get("minimum_scored_samples"),
         "config_version": cfg.get("config_version"),
         "config_source": "snapshot",
+        'policy': cfg.get('policy', 'four_metric_v1'),
+        'required_metrics': list(required_metrics(cfg)),
+        'observation_metrics': ['precision'] if cfg.get('policy') == 'unified_v2' else [],
     })
 
     # 2. Disabled configuration -> disabled, never pass.
@@ -172,7 +186,10 @@ def evaluate(snapshot: dict[str, Any], summary: dict[str, Any], status: str) -> 
         return base
 
     # 5. Missing / unknown metric values stay null -> inconclusive.
-    missing = [m for m in METRICS if metrics[m] is None]
+    required = required_metrics(cfg)
+    if any(m not in cfg.get('thresholds', {}) for m in required):
+        return {**base, 'status': 'inconclusive', 'reasons': ['冻结配置缺少必需门槛']}
+    missing = [m for m in required if metrics[m] is None]
     if missing:
         base["reasons"].append("必需指标缺失或裁判未评分：" + ", ".join(missing))
         base["status"] = "inconclusive"
@@ -180,7 +197,7 @@ def evaluate(snapshot: dict[str, Any], summary: dict[str, Any], status: str) -> 
 
     # 6. Effective sample floor must be met for every metric.
     minimum = int(cfg.get("minimum_scored_samples", 1))
-    short = [f"{m}={denominators[m]}<{minimum}" for m in METRICS if denominators[m] < minimum]
+    short = [f"{m}={denominators[m]}<{minimum}" for m in required if denominators[m] < minimum]
     if short:
         base["reasons"].append("有效评分样本不足：" + ", ".join(short))
         base["status"] = "inconclusive"
@@ -188,12 +205,30 @@ def evaluate(snapshot: dict[str, Any], summary: dict[str, Any], status: str) -> 
 
     # 7. All four metrics present, sufficient, no blocking faults -> threshold.
     failed = [f"{m}={metrics[m]:.4f}<{cfg['thresholds'][m]}"
-              for m in METRICS if metrics[m] < cfg["thresholds"][m]]
+              for m in required if metrics[m] < cfg["thresholds"][m]]
+    if cfg.get('policy') == 'unified_v2':
+        if summary.get('zero_faithfulness_count') is None:
+            return {**base, 'status': 'inconclusive', 'reasons': ['缺少单题无依据回答统计，需重新全量评测']}
+        if summary['zero_faithfulness_count']:
+            failed.append(f"存在{summary['zero_faithfulness_count']}条忠实度为零的回答，不能被均分掩盖")
+        if summary.get('refusal_total_count', 0):
+            if summary.get('refusal_scored_count', 0) < cfg.get('minimum_refusal_samples', 5):
+                return {**base, 'status': 'inconclusive', 'reasons': ['拒答有效样本不足，不能忽略边界安全性']}
+            if summary.get('refusal_correct_rate') is None:
+                return {**base, 'status': 'inconclusive', 'reasons': ['拒答正确率缺失']}
+            if summary['refusal_correct_rate'] < cfg.get('refusal_correct_rate', .95):
+                failed.append('拒答正确率未达到冻结标准')
     if failed:
         base["reasons"].append("低于门禁阈值：" + ", ".join(failed))
         base["status"] = "fail"
     else:
-        base["reasons"].append("四项指标均达到阈值且有效样本充足")
+        if (snapshot.get("judge") or {}).get("prompt_version") in {'quality-judge-evidence-v3','quality-judge-evidence-v4','quality-judge-evidence-v5'}:
+            base['machine_status'] = 'pass'
+            base['release_status'] = 'pending_human_review'
+            base["reasons"].append("证据裁判尚未经过业务人工校准；机器达标仅供参考，需独立人工复核放行")
+            base["status"] = "inconclusive"
+            return base
+        base["reasons"].append("必需指标均达到阈值且有效样本充足")
         base["status"] = "pass"
     return base
 

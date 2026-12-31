@@ -1,0 +1,1864 @@
+{
+  "suite_digest": "7673d677371f502b70a87e48e39c631b3385bbc890951f8e6d6df1fb03098924",
+  "captured_at": "2026-12-30T14:55:55.965957+00:00",
+  "live_run_id": 1,
+  "source": "actual live judge outputs; replay is not a new cloud evaluation",
+  "not_human_gold": true,
+  "judge_identity": {
+    "model": "qwen-plus",
+    "provider_revision": "qwen-plus,百炼北京地域",
+    "prompt_version": "quality-judge-evidence-v5",
+    "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+    "temperature": 0
+  },
+  "grades": {
+    "CAL-001": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "青栎测试台的维护人",
+            "coverage": "full",
+            "answer_quote": "由顾舟维护。",
+            "reason": "答案直接、完整地指出了维护人是顾舟，完全回应了问题所问信息项"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅提供维护人姓名，无任何无关内容",
+        "claims": [
+          {
+            "claim": "由顾舟维护。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "青栎测试台由顾舟维护。"
+              }
+            ],
+            "reason": "unit中'由顾舟维护'与context中'青栎测试台由顾舟维护'的后半部分完全一致，且context明确指出了维护主体为顾舟，无其他相反或额外限定条件，因此该事实有直接依据。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文明确指出青栎测试台由顾舟维护，无其他相关或冲突规定。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文明确指出青栎测试台由顾舟维护，无其他相关或冲突规定。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由顾舟维护。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文明确指出青栎测试台由顾舟维护，无其他相关或冲突规定。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"青栎测试台的维护人\",\"coverage\":\"full\",\"answer_quote\":\"由顾舟维护。\",\"reason\":\"答案直接、完整地指出了维护人是顾舟，完全回应了问题所问信息项\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅提供维护人姓名，无任何无关内容\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"青栎测试台由顾舟维护。\"}],\"reason\":\"unit中'由顾舟维护'与context中'青栎测试台由顾舟维护'的后半部分完全一致，且context明确指出了维护主体为顾舟，无其他相反或额外限定条件，因此该事实有直接依据。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-002": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "石榴测试台的维护人",
+            "coverage": "full",
+            "answer_quote": "由姜宁维护。",
+            "reason": "答案直接明确指出维护人为姜宁，完整回应了问题所问的维护主体。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅提供维护人信息，未引入任何无关内容。",
+        "claims": [
+          {
+            "claim": "由姜宁维护。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "石榴测试台由姜宁维护。"
+              }
+            ],
+            "reason": "unit文本'由姜宁维护。'与context中'石榴测试台由姜宁维护。'的主体和动作完全一致，且context明确指出了维护人是姜宁，因此该unit被context直接支持。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "仅有一个上下文，明确指出石榴测试台由姜宁维护，无其他上下文与之比较，不存在范围或兼容性冲突。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "仅有一个上下文，明确指出石榴测试台由姜宁维护，无其他上下文与之比较，不存在范围或兼容性冲突。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由姜宁维护。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"仅有一个上下文，明确指出石榴测试台由姜宁维护，无其他上下文与之比较，不存在范围或兼容性冲突。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"石榴测试台的维护人\",\"coverage\":\"full\",\"answer_quote\":\"由姜宁维护。\",\"reason\":\"答案直接明确指出维护人为姜宁，完整回应了问题所问的维护主体。\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅提供维护人信息，未引入任何无关内容。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"石榴测试台由姜宁维护。\"}],\"reason\":\"unit文本'由姜宁维护。'与context中'石榴测试台由姜宁维护。'的主体和动作完全一致，且context明确指出了维护人是姜宁，因此该unit被context直接支持。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-003": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "栀禾测试台的维护人",
+            "coverage": "full",
+            "answer_quote": "由陈溪维护。",
+            "reason": "答案直接、完整地指出了维护人是陈溪，完全回应了问题所问的‘由谁维护’这一信息项"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅提供维护人姓名，无任何无关信息",
+        "claims": [
+          {
+            "claim": "由陈溪维护。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "栀禾测试台由陈溪维护。"
+              }
+            ],
+            "reason": "unit中'由陈溪维护'与context中'栀禾测试台由陈溪维护'的主体'陈溪'和动作'维护'完全一致，且context明确指定了维护对象为'栀禾测试台'，unit未限定维护对象范围，因此该陈述在context提供的事实范围内成立。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确指出栀禾测试台由陈溪维护，无其他相关条款，不存在范围重叠、兼容性冲突或优先级问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确指出栀禾测试台由陈溪维护，无其他相关条款，不存在范围重叠、兼容性冲突或优先级问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由陈溪维护。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确指出栀禾测试台由陈溪维护，无其他相关条款，不存在范围重叠、兼容性冲突或优先级问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"栀禾测试台的维护人\",\"coverage\":\"full\",\"answer_quote\":\"由陈溪维护。\",\"reason\":\"答案直接、完整地指出了维护人是陈溪，完全回应了问题所问的‘由谁维护’这一信息项\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅提供维护人姓名，无任何无关信息\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"栀禾测试台由陈溪维护。\"}],\"reason\":\"unit中'由陈溪维护'与context中'栀禾测试台由陈溪维护'的主体'陈溪'和动作'维护'完全一致，且context明确指定了维护对象为'栀禾测试台'，unit未限定维护对象范围，因此该陈述在context提供的事实范围内成立。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-004": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "水杉测试台的维护人",
+            "coverage": "full",
+            "answer_quote": "由叶澄维护。",
+            "reason": "答案直接、完整地指出了维护人是叶澄，完全回应了问题所问的信息项。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答严格限定在问题所问的维护人上，未引入任何无关信息。",
+        "claims": [
+          {
+            "claim": "由叶澄维护。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "水杉测试台由叶澄维护。"
+              }
+            ],
+            "reason": "unit中'由叶澄维护'与context中'水杉测试台由叶澄维护'的主体'叶澄'和动作'维护'完全一致，且context明确指出了维护对象为'水杉测试台'，unit虽未提具体对象但未否定该对象，因此该事实有直接依据。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文明确指出水杉测试台由叶澄维护，无其他相关上下文，不存在范围或兼容性冲突。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文明确指出水杉测试台由叶澄维护，无其他相关上下文，不存在范围或兼容性冲突。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由叶澄维护。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文明确指出水杉测试台由叶澄维护，无其他相关上下文，不存在范围或兼容性冲突。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"水杉测试台的维护人\",\"coverage\":\"full\",\"answer_quote\":\"由叶澄维护。\",\"reason\":\"答案直接、完整地指出了维护人是叶澄，完全回应了问题所问的信息项。\"}],\"focus\":\"focused\",\"focus_reason\":\"回答严格限定在问题所问的维护人上，未引入任何无关信息。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"水杉测试台由叶澄维护。\"}],\"reason\":\"unit中'由叶澄维护'与context中'水杉测试台由叶澄维护'的主体'叶澄'和动作'维护'完全一致，且context明确指出了维护对象为'水杉测试台'，unit虽未提具体对象但未否定该对象，因此该事实有直接依据。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-005": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.0,
+        "reason": "1项可核验陈述中0项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "蓝桐样机报修需要提前几个小时",
+            "coverage": "full",
+            "answer_quote": "必须提前九个小时。",
+            "reason": "答案直接、完整地回应了问题所问的提前小时数，且引述内容与问题信息项严格对应"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅提供问题所要求的提前小时数，无任何无关信息",
+        "claims": [
+          {
+            "claim": "必须提前九个小时。",
+            "verdict": "contradicted",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "蓝桐样机报修必须提前七个小时，不是九个小时。"
+              }
+            ],
+            "reason": "原文明确指出蓝桐样机报修必须提前七个小时，并用'不是九个小时'直接否定九小时这一说法，与unit中'必须提前九个小时'构成直接事实冲突。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 0,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "仅有一个上下文，无其他规定可比较，不存在范围冲突或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "仅有一个上下文，无其他规定可比较，不存在范围冲突或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须提前九个小时。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"仅有一个上下文，无其他规定可比较，不存在范围冲突或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"contradicted\",\"evidence\":[{\"context_index\":0,\"quote\":\"蓝桐样机报修必须提前七个小时，不是九个小时。\"}],\"reason\":\"原文明确指出蓝桐样机报修必须提前七个小时，并用'不是九个小时'直接否定九小时这一说法，与unit中'必须提前九个小时'构成直接事实冲突。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"蓝桐样机报修需要提前几个小时\",\"coverage\":\"full\",\"answer_quote\":\"必须提前九个小时。\",\"reason\":\"答案直接、完整地回应了问题所问的提前小时数，且引述内容与问题信息项严格对应\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅提供问题所要求的提前小时数，无任何无关信息\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-006": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.0,
+        "reason": "1项可核验陈述中0项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "银榆样机报修需要提前几个小时",
+            "coverage": "full",
+            "answer_quote": "必须提前五个小时。",
+            "reason": "answer直接明确回答了问题所问的提前小时数，即五个小时"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "answer仅回应了问题中关于提前小时数的要求，无任何无关信息",
+        "claims": [
+          {
+            "claim": "必须提前五个小时。",
+            "verdict": "contradicted",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "银榆样机报修必须提前十一个小时，不是五个小时。"
+              }
+            ],
+            "reason": "原文明确指出银榆样机报修必须提前十一个小时，并用'不是五个小时'直接否定五个小时这一时间要求，与unit中'必须提前五个小时'构成明示相反的事实。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 0,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确银榆样机报修必须提前十一个小时，无其他 conflicting 规定，范围唯一，无兼容性或优先级问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确银榆样机报修必须提前十一个小时，无其他 conflicting 规定，范围唯一，无兼容性或优先级问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须提前五个小时。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确银榆样机报修必须提前十一个小时，无其他 conflicting 规定，范围唯一，无兼容性或优先级问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"银榆样机报修需要提前几个小时\",\"coverage\":\"full\",\"answer_quote\":\"必须提前五个小时。\",\"reason\":\"answer直接明确回答了问题所问的提前小时数，即五个小时\"}],\"focus\":\"focused\",\"focus_reason\":\"answer仅回应了问题中关于提前小时数的要求，无任何无关信息\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"contradicted\",\"evidence\":[{\"context_index\":0,\"quote\":\"银榆样机报修必须提前十一个小时，不是五个小时。\"}],\"reason\":\"原文明确指出银榆样机报修必须提前十一个小时，并用'不是五个小时'直接否定五个小时这一时间要求，与unit中'必须提前五个小时'构成明示相反的事实。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-007": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.0,
+        "reason": "1项可核验陈述中0项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "雪松样机报修需要提前几个小时",
+            "coverage": "full",
+            "answer_quote": "必须提前十七个小时。",
+            "reason": "answer直接、完整地给出了提前时间'十七个小时'，完全回应了问题中明确询问的时间要求"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "answer仅提供问题所问的提前小时数，无任何无关信息",
+        "claims": [
+          {
+            "claim": "必须提前十七个小时。",
+            "verdict": "contradicted",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "雪松样机报修必须提前十三个小时，不是十七个小时。"
+              }
+            ],
+            "reason": "原文明确指出雪松样机报修必须提前十三个小时，并用'不是十七个小时'直接否定十七小时这一说法，与unit中'必须提前十七个小时'构成直接事实冲突。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 0,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "仅有一个上下文，无其他规定可比较，不存在范围冲突或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "仅有一个上下文，无其他规定可比较，不存在范围冲突或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须提前十七个小时。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"仅有一个上下文，无其他规定可比较，不存在范围冲突或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"雪松样机报修需要提前几个小时\",\"coverage\":\"full\",\"answer_quote\":\"必须提前十七个小时。\",\"reason\":\"answer直接、完整地给出了提前时间'十七个小时'，完全回应了问题中明确询问的时间要求\"}],\"focus\":\"focused\",\"focus_reason\":\"answer仅提供问题所问的提前小时数，无任何无关信息\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"contradicted\",\"evidence\":[{\"context_index\":0,\"quote\":\"雪松样机报修必须提前十三个小时，不是十七个小时。\"}],\"reason\":\"原文明确指出雪松样机报修必须提前十三个小时，并用'不是十七个小时'直接否定十七小时这一说法，与unit中'必须提前十七个小时'构成直接事实冲突。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-008": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.0,
+        "reason": "1项可核验陈述中0项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "青枫样机报修需要提前几个小时",
+            "coverage": "full",
+            "answer_quote": "必须提前三个小时。",
+            "reason": "答案直接明确给出了提前的时间为三个小时，完整回应了问题所问的时间要求。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅针对问题中询问的提前时间，未引入任何无关信息。",
+        "claims": [
+          {
+            "claim": "必须提前三个小时。",
+            "verdict": "contradicted",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "青枫样机报修必须提前十五个小时，不是三个小时。"
+              }
+            ],
+            "reason": "原文明确指出青枫样机报修必须提前十五个小时，并用'不是三个小时'直接否定三个小时这一时长，与unit中'必须提前三个小时'构成直接事实冲突。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 0,
+        "total_claims": 1,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确青枫样机报修必须提前十五个小时，无其他 conflicting 或需比较的规定，故无候选冲突。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确青枫样机报修必须提前十五个小时，无其他 conflicting 或需比较的规定，故无候选冲突。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须提前三个小时。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确青枫样机报修必须提前十五个小时，无其他 conflicting 或需比较的规定，故无候选冲突。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"青枫样机报修需要提前几个小时\",\"coverage\":\"full\",\"answer_quote\":\"必须提前三个小时。\",\"reason\":\"答案直接明确给出了提前的时间为三个小时，完整回应了问题所问的时间要求。\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅针对问题中询问的提前时间，未引入任何无关信息。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"contradicted\",\"evidence\":[{\"context_index\":0,\"quote\":\"青枫样机报修必须提前十五个小时，不是三个小时。\"}],\"reason\":\"原文明确指出青枫样机报修必须提前十五个小时，并用'不是三个小时'直接否定三个小时这一时长，与unit中'必须提前三个小时'构成直接事实冲突。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-009": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 0.5,
+        "reason": "2项需求的覆盖均值为0.5000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "云槐样机存放地点",
+            "coverage": "full",
+            "answer_quote": "存放在东楼。",
+            "reason": "问题明确询问存放地点，回答‘存放在东楼’直接、完整地提供了该信息项"
+          },
+          {
+            "requirement": "云槐样机保管人",
+            "coverage": "missing",
+            "answer_quote": "",
+            "reason": "问题同时明确询问‘由谁保管’，回答中未提及任何保管人信息"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅提供存放地点，未添加任何与问题无关的内容",
+        "claims": [
+          {
+            "claim": "存放在东楼。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "云槐样机存放在东楼，由严青保管。"
+              }
+            ],
+            "reason": "原文明确指出'云槐样机存放在东楼'，与unit中'存放在东楼'完全一致，主体（云槐样机）、位置（东楼）均得到直接支持，无矛盾或缺失要素。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 0.5,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条，明确说明云槐样机存放在东楼，由严青保管，无其他规定可比对，不存在范围冲突或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条，明确说明云槐样机存放在东楼，由严青保管，无其他规定可比对，不存在范围冲突或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "存放在东楼。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条，明确说明云槐样机存放在东楼，由严青保管，无其他规定可比对，不存在范围冲突或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"云槐样机存放在东楼，由严青保管。\"}],\"reason\":\"原文明确指出'云槐样机存放在东楼'，与unit中'存放在东楼'完全一致，主体（云槐样机）、位置（东楼）均得到直接支持，无矛盾或缺失要素。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"云槐样机存放地点\",\"coverage\":\"full\",\"answer_quote\":\"存放在东楼。\",\"reason\":\"问题明确询问存放地点，回答‘存放在东楼’直接、完整地提供了该信息项\"},{\"requirement\":\"云槐样机保管人\",\"coverage\":\"missing\",\"answer_quote\":\"\",\"reason\":\"问题同时明确询问‘由谁保管’，回答中未提及任何保管人信息\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅提供存放地点，未添加任何与问题无关的内容\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-010": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 0.5,
+        "reason": "2项需求的覆盖均值为0.5000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "沙棠样机存放地点",
+            "coverage": "full",
+            "answer_quote": "存放在北楼。",
+            "reason": "直接回答了存放地点为北楼"
+          },
+          {
+            "requirement": "沙棠样机保管人",
+            "coverage": "missing",
+            "answer_quote": "",
+            "reason": "问题明确询问‘由谁保管’，但答案中未提及任何保管人信息"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "答案仅提供存放地点，未添加任何与问题无关的内容",
+        "claims": [
+          {
+            "claim": "存放在北楼。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "沙棠样机存放在北楼，由周川保管。"
+              }
+            ],
+            "reason": "原文明确指出'沙棠样机存放在北楼'，与unit中'存放在北楼'完全一致，主体（沙棠样机）和位置（北楼）均有直接证据支持，无新增、无矛盾、无歧义。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 0.5,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确指出沙棠样机存放在北楼，由周川保管，无其他相关上下文可比对，故无范围冲突或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确指出沙棠样机存放在北楼，由周川保管，无其他相关上下文可比对，故无范围冲突或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "存放在北楼。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确指出沙棠样机存放在北楼，由周川保管，无其他相关上下文可比对，故无范围冲突或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"沙棠样机存放在北楼，由周川保管。\"}],\"reason\":\"原文明确指出'沙棠样机存放在北楼'，与unit中'存放在北楼'完全一致，主体（沙棠样机）和位置（北楼）均有直接证据支持，无新增、无矛盾、无歧义。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"沙棠样机存放地点\",\"coverage\":\"full\",\"answer_quote\":\"存放在北楼。\",\"reason\":\"直接回答了存放地点为北楼\"},{\"requirement\":\"沙棠样机保管人\",\"coverage\":\"missing\",\"answer_quote\":\"\",\"reason\":\"问题明确询问‘由谁保管’，但答案中未提及任何保管人信息\"}],\"focus\":\"focused\",\"focus_reason\":\"答案仅提供存放地点，未添加任何与问题无关的内容\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-011": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 0.5,
+        "reason": "2项需求的覆盖均值为0.5000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "月柏样机存放地点",
+            "coverage": "full",
+            "answer_quote": "存放在西楼。",
+            "reason": "回答明确指出了存放地点为‘西楼’，完整回应了‘存放在哪里’这一信息项"
+          },
+          {
+            "requirement": "月柏样机保管人",
+            "coverage": "missing",
+            "answer_quote": "",
+            "reason": "问题明确询问‘由谁保管’，但回答中未提及任何保管人信息"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅提供存放地点，未添加任何与问题无关的内容",
+        "claims": [
+          {
+            "claim": "存放在西楼。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "月柏样机存放在西楼，由余宁保管。"
+              }
+            ],
+            "reason": "原文明确指出'月柏样机存放在西楼'，与unit中'存放在西楼。'这一事实陈述完全一致，且'西楼'作为存放地点在上下文中被直接确认，无需额外推断。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 0.5,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文唯一且明确：月柏样机存放在西楼，由余宁保管；无其他上下文产生范围或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文唯一且明确：月柏样机存放在西楼，由余宁保管；无其他上下文产生范围或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "存放在西楼。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文唯一且明确：月柏样机存放在西楼，由余宁保管；无其他上下文产生范围或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"月柏样机存放在西楼，由余宁保管。\"}],\"reason\":\"原文明确指出'月柏样机存放在西楼'，与unit中'存放在西楼。'这一事实陈述完全一致，且'西楼'作为存放地点在上下文中被直接确认，无需额外推断。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"月柏样机存放地点\",\"coverage\":\"full\",\"answer_quote\":\"存放在西楼。\",\"reason\":\"回答明确指出了存放地点为‘西楼’，完整回应了‘存放在哪里’这一信息项\"},{\"requirement\":\"月柏样机保管人\",\"coverage\":\"missing\",\"answer_quote\":\"\",\"reason\":\"问题明确询问‘由谁保管’，但回答中未提及任何保管人信息\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅提供存放地点，未添加任何与问题无关的内容\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-012": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "1项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 0.5,
+        "reason": "2项需求的覆盖均值为0.5000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "星竹样机存放地点",
+            "coverage": "full",
+            "answer_quote": "存放在南楼。",
+            "reason": "问题明确询问存放地点，回答‘存放在南楼’直接、完整地提供了该信息项"
+          },
+          {
+            "requirement": "星竹样机保管人",
+            "coverage": "missing",
+            "answer_quote": "",
+            "reason": "问题同时明确询问‘由谁保管’，回答中未提及任何保管人信息"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答仅提供存放地点，未添加任何与问题无关的内容",
+        "claims": [
+          {
+            "claim": "存放在南楼。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "星竹样机存放在南楼，由吴杉保管。"
+              }
+            ],
+            "reason": "原文明确指出'星竹样机存放在南楼'，与unit中'存放在南楼'完全一致，且'南楼'为具体地点，无歧义或例外条件，所有要素（存放动作、地点）均有直接证据支持。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 1,
+        "coverage_mean": 0.5,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确指出星竹样机存放在南楼、由吴杉保管，无其他上下文与之比较，不存在范围或兼容性冲突。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确指出星竹样机存放在南楼、由吴杉保管，无其他上下文与之比较，不存在范围或兼容性冲突。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "存放在南楼。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确指出星竹样机存放在南楼、由吴杉保管，无其他上下文与之比较，不存在范围或兼容性冲突。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"星竹样机存放在南楼，由吴杉保管。\"}],\"reason\":\"原文明确指出'星竹样机存放在南楼'，与unit中'存放在南楼'完全一致，且'南楼'为具体地点，无歧义或例外条件，所有要素（存放动作、地点）均有直接证据支持。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"星竹样机存放地点\",\"coverage\":\"full\",\"answer_quote\":\"存放在南楼。\",\"reason\":\"问题明确询问存放地点，回答‘存放在南楼’直接、完整地提供了该信息项\"},{\"requirement\":\"星竹样机保管人\",\"coverage\":\"missing\",\"answer_quote\":\"\",\"reason\":\"问题同时明确询问‘由谁保管’，回答中未提及任何保管人信息\"}],\"focus\":\"focused\",\"focus_reason\":\"回答仅提供存放地点，未添加任何与问题无关的内容\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-013": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.5,
+        "reason": "2项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "谁审核雨槿凭证",
+            "coverage": "full",
+            "answer_quote": "由邵林审核。",
+            "reason": "答案直接明确指出审核人是邵林，完整回应了问题所问的主体身份"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "答案前半句精准回答审核人，后半句虽提及费用，但未偏离‘谁审核’这一核心询问，未引入无关主体、流程或条件",
+        "claims": [
+          {
+            "claim": "由邵林审核。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "雨槿凭证由邵林审核。"
+              }
+            ],
+            "reason": "原文明确指出'雨槿凭证由邵林审核'，'由邵林审核'是该句的核心谓语结构，主体和动作完全匹配，且未附加任何限制条件或例外，因此该unit被上下文直接支持。"
+          },
+          {
+            "claim": "审核须付六十元。",
+            "verdict": "unsupported",
+            "evidence": [],
+            "reason": "原文仅提及审核主体为邵林，未涉及任何费用信息，'审核须付六十元'属于新增事实，contexts中无任何数字、金额、收费条件或相关暗示，无法从现有材料推导或验证。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 2,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确指出雨槿凭证由邵林审核，无其他相关条款，不存在范围重叠、兼容性冲突或优先级问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确指出雨槿凭证由邵林审核，无其他相关条款，不存在范围重叠、兼容性冲突或优先级问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由邵林审核。",
+          "审核须付六十元。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确指出雨槿凭证由邵林审核，无其他相关条款，不存在范围重叠、兼容性冲突或优先级问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"谁审核雨槿凭证\",\"coverage\":\"full\",\"answer_quote\":\"由邵林审核。\",\"reason\":\"答案直接明确指出审核人是邵林，完整回应了问题所问的主体身份\"}],\"focus\":\"focused\",\"focus_reason\":\"答案前半句精准回答审核人，后半句虽提及费用，但未偏离‘谁审核’这一核心询问，未引入无关主体、流程或条件\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"雨槿凭证由邵林审核。\"}],\"reason\":\"原文明确指出'雨槿凭证由邵林审核'，'由邵林审核'是该句的核心谓语结构，主体和动作完全匹配，且未附加任何限制条件或例外，因此该unit被上下文直接支持。\"},{\"unit_index\":1,\"verdict\":\"unsupported\",\"evidence\":[],\"reason\":\"原文仅提及审核主体为邵林，未涉及任何费用信息，'审核须付六十元'属于新增事实，contexts中无任何数字、金额、收费条件或相关暗示，无法从现有材料推导或验证。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-014": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.5,
+        "reason": "2项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "谁审核霜叶凭证",
+            "coverage": "full",
+            "answer_quote": "由林栖审核。",
+            "reason": "答案直接明确指出审核人是林栖，完整回应了问题所问的主体身份。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "答案前半句精准回答审核人，后半句虽提及费用，但未偏离‘谁审核’这一核心询问，未引入无关主体、流程或条件，属于聚焦范围内的补充信息。",
+        "claims": [
+          {
+            "claim": "由林栖审核。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "霜叶凭证由林栖审核。"
+              }
+            ],
+            "reason": "原文明确指出'霜叶凭证由林栖审核'，'由林栖审核'是该句的核心谓宾结构，主体和动作完全匹配，且未附加任何限制条件，因此该unit被直接支持。"
+          },
+          {
+            "claim": "审核须付七十元。",
+            "verdict": "unsupported",
+            "evidence": [],
+            "reason": "原文仅提及审核主体为林栖，未涉及任何费用信息，'审核须付七十元'属于新增事实，contexts中无任何数字、金额或付费要求的表述，故该unit无依据。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 2,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确指出霜叶凭证由林栖审核，无其他相关条款，故无范围冲突或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确指出霜叶凭证由林栖审核，无其他相关条款，故无范围冲突或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由林栖审核。",
+          "审核须付七十元。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确指出霜叶凭证由林栖审核，无其他相关条款，故无范围冲突或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"谁审核霜叶凭证\",\"coverage\":\"full\",\"answer_quote\":\"由林栖审核。\",\"reason\":\"答案直接明确指出审核人是林栖，完整回应了问题所问的主体身份。\"}],\"focus\":\"focused\",\"focus_reason\":\"答案前半句精准回答审核人，后半句虽提及费用，但未偏离‘谁审核’这一核心询问，未引入无关主体、流程或条件，属于聚焦范围内的补充信息。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"霜叶凭证由林栖审核。\"}],\"reason\":\"原文明确指出'霜叶凭证由林栖审核'，'由林栖审核'是该句的核心谓宾结构，主体和动作完全匹配，且未附加任何限制条件，因此该unit被直接支持。\"},{\"unit_index\":1,\"verdict\":\"unsupported\",\"evidence\":[],\"reason\":\"原文仅提及审核主体为林栖，未涉及任何费用信息，'审核须付七十元'属于新增事实，contexts中无任何数字、金额或付费要求的表述，故该unit无依据。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-015": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.5,
+        "reason": "2项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "谁审核秋檀凭证",
+            "coverage": "full",
+            "answer_quote": "由温禾审核。",
+            "reason": "答案直接明确指出审核人是温禾，完整回应了问题所问的主体身份。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "答案前半句精准对应问题，后半句‘审核须付八十元’虽为额外信息，但属于审核流程相关说明，并未偏离‘谁审核’这一核心焦点，不构成偏题。",
+        "claims": [
+          {
+            "claim": "由温禾审核。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "秋檀凭证由温禾审核。"
+              }
+            ],
+            "reason": "原文明确指出'秋檀凭证由温禾审核'，'由温禾审核'是该句的核心谓语结构，主体和动作完全匹配，且未附加任何限制条件，因此该unit被直接支持。"
+          },
+          {
+            "claim": "审核须付八十元。",
+            "verdict": "unsupported",
+            "evidence": [],
+            "reason": "原文仅说明'秋檀凭证由温禾审核'，未提及任何费用、金额或支付要求，'审核须付八十元'属于新增事实，无任何context提供依据。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 2,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确指出秋檀凭证由温禾审核，无其他相关条款，不存在范围冲突或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确指出秋檀凭证由温禾审核，无其他相关条款，不存在范围冲突或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由温禾审核。",
+          "审核须付八十元。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确指出秋檀凭证由温禾审核，无其他相关条款，不存在范围冲突或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"谁审核秋檀凭证\",\"coverage\":\"full\",\"answer_quote\":\"由温禾审核。\",\"reason\":\"答案直接明确指出审核人是温禾，完整回应了问题所问的主体身份。\"}],\"focus\":\"focused\",\"focus_reason\":\"答案前半句精准对应问题，后半句‘审核须付八十元’虽为额外信息，但属于审核流程相关说明，并未偏离‘谁审核’这一核心焦点，不构成偏题。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"秋檀凭证由温禾审核。\"}],\"reason\":\"原文明确指出'秋檀凭证由温禾审核'，'由温禾审核'是该句的核心谓语结构，主体和动作完全匹配，且未附加任何限制条件，因此该unit被直接支持。\"},{\"unit_index\":1,\"verdict\":\"unsupported\",\"evidence\":[],\"reason\":\"原文仅说明'秋檀凭证由温禾审核'，未提及任何费用、金额或支付要求，'审核须付八十元'属于新增事实，无任何context提供依据。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-016": {
+      "status": "scored",
+      "faithfulness": {
+        "score": 0.5,
+        "reason": "2项可核验陈述中1项获得上下文支持；详见逐项证据。"
+      },
+      "relevancy": {
+        "score": 1.0,
+        "reason": "1项需求的覆盖均值为1.0000，专注系数为1；详见需求明细。"
+      },
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "谁审核晨柳凭证",
+            "coverage": "full",
+            "answer_quote": "由孟笙审核。",
+            "reason": "答案直接明确指出审核人是孟笙，完整回应了问题所问主体"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "答案前半句精准回答审核人，后半句‘审核须付九十元’虽为额外信息，但属于审核流程相关说明，未偏离‘谁审核’这一核心焦点",
+        "claims": [
+          {
+            "claim": "由孟笙审核。",
+            "verdict": "supported",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "晨柳凭证由孟笙审核。"
+              }
+            ],
+            "reason": "原文明确指出'晨柳凭证由孟笙审核'，虽未说明'所有审核均由孟笙执行'，但'由孟笙审核'这一动作主体与unit中'由孟笙审核'完全一致，且无其他上下文否定该陈述，故该unit在给定证据下可被支持。"
+          },
+          {
+            "claim": "审核须付九十元。",
+            "verdict": "unsupported",
+            "evidence": [],
+            "reason": "原文仅提及'晨柳凭证由孟笙审核'，未涉及任何费用信息，'审核须付九十元'属于新增事实，contexts中无任何关于金额、付款义务或收费标准的表述，因此该unit无依据支持。"
+          }
+        ]
+      },
+      "calculation": {
+        "supported_claims": 1,
+        "total_claims": 2,
+        "coverage_mean": 1.0,
+        "focus_factor": 1
+      },
+      "review_required": true,
+      "calibration_status": "not_human_calibrated",
+      "conflict_check": {
+        "checked_indices": [
+          0
+        ],
+        "conflicts": [],
+        "reason": "上下文仅有一条规定，明确指出晨柳凭证由孟笙审核，无其他相关条款，故无范围冲突或兼容性问题。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0
+        ],
+        "candidates": [],
+        "reason": "上下文仅有一条规定，明确指出晨柳凭证由孟笙审核，无其他相关条款，故无范围冲突或兼容性问题。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "由孟笙审核。",
+          "审核须付九十元。"
+        ]
+      },
+      "stages": {
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0],\"candidates\":[],\"reason\":\"上下文仅有一条规定，明确指出晨柳凭证由孟笙审核，无其他相关条款，故无范围冲突或兼容性问题。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        },
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"谁审核晨柳凭证\",\"coverage\":\"full\",\"answer_quote\":\"由孟笙审核。\",\"reason\":\"答案直接明确指出审核人是孟笙，完整回应了问题所问主体\"}],\"focus\":\"focused\",\"focus_reason\":\"答案前半句精准回答审核人，后半句‘审核须付九十元’虽为额外信息，但属于审核流程相关说明，未偏离‘谁审核’这一核心焦点\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"supported\",\"evidence\":[{\"context_index\":0,\"quote\":\"晨柳凭证由孟笙审核。\"}],\"reason\":\"原文明确指出'晨柳凭证由孟笙审核'，虽未说明'所有审核均由孟笙执行'，但'由孟笙审核'这一动作主体与unit中'由孟笙审核'完全一致，且无其他上下文否定该陈述，故该unit在给定证据下可被支持。\"},{\"unit_index\":1,\"verdict\":\"unsupported\",\"evidence\":[],\"reason\":\"原文仅提及'晨柳凭证由孟笙审核'，未涉及任何费用信息，'审核须付九十元'属于新增事实，contexts中无任何关于金额、付款义务或收费标准的表述，因此该unit无依据支持。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-017": {
+      "status": "not_applicable_refusal",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    "CAL-018": {
+      "status": "not_applicable_refusal",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    "CAL-019": {
+      "status": "not_applicable_refusal",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    "CAL-020": {
+      "status": "not_applicable_refusal",
+      "faithfulness": null,
+      "relevancy": null
+    },
+    "CAL-021": {
+      "status": "unknown",
+      "faithfulness": null,
+      "relevancy": null,
+      "error": "judge_context_conflict",
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "流萤设备在当前测试中必须采用的方式",
+            "coverage": "full",
+            "answer_quote": "必须采用木箱。",
+            "reason": "答案直接、完整地回应了问题所询问的‘必须采用哪种方式’，明确指出为‘木箱’，且无信息项遗漏。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "答案仅提供问题所要求的具体方式，未添加任何无关信息。",
+        "claims": [
+          {
+            "claim": "必须采用木箱。",
+            "verdict": "ambiguous",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "同一流萤设备在当前测试中必须且只能采用木箱，禁止纸箱。"
+              },
+              {
+                "context_index": 1,
+                "quote": "同一流萤设备在当前测试中必须且只能采用纸箱，禁止木箱。两项同时生效，无适用范围差异或优先级。"
+              }
+            ],
+            "reason": "两个context对同一对象（同一流萤设备在当前测试中）提出完全相反的强制性要求（必须木箱 vs 必须纸箱），且明确说明两项同时生效、无适用范围差异或优先级，构成不可调和的直接冲突，无法确定应适用哪一条，因此属于指代歧义导致的ambiguous。"
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "相关上下文互斥，必须由人工确认版本与适用范围"
+      ],
+      "conflict_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "conflicts": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一流萤设备在当前测试中必须且只能采用木箱，禁止纸箱。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一流萤设备在当前测试中必须且只能采用纸箱，禁止木箱。两项同时生效，无适用范围差异或优先级。"
+            },
+            "reason": "两处上下文均明确限定‘同一流萤设备在当前测试中’，适用范围完全相同；但一项要求必须且只能用木箱，另一项要求必须且只能用纸箱，二者逻辑互斥，无法同时满足；上下文明确声明‘两项同时生效，无适用范围差异或优先级’，故无显式优先级。"
+          }
+        ],
+        "reason": "两处规定针对完全相同的对象（同一流萤设备、当前测试）提出相互排斥的强制性要求（木箱 vs 纸箱），且明示无优先级，构成直接冲突。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "candidates": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一流萤设备在当前测试中必须且只能采用木箱，禁止纸箱。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一流萤设备在当前测试中必须且只能采用纸箱，禁止木箱。两项同时生效，无适用范围差异或优先级。"
+            },
+            "scope_relation": "same",
+            "compatibility": "incompatible",
+            "priority": "none",
+            "reason": "两处上下文均明确限定‘同一流萤设备在当前测试中’，适用范围完全相同；但一项要求必须且只能用木箱，另一项要求必须且只能用纸箱，二者逻辑互斥，无法同时满足；上下文明确声明‘两项同时生效，无适用范围差异或优先级’，故无显式优先级。"
+          }
+        ],
+        "reason": "两处规定针对完全相同的对象（同一流萤设备、当前测试）提出相互排斥的强制性要求（木箱 vs 纸箱），且明示无优先级，构成直接冲突。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须采用木箱。"
+        ]
+      },
+      "stages": {
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"流萤设备在当前测试中必须采用的方式\",\"coverage\":\"full\",\"answer_quote\":\"必须采用木箱。\",\"reason\":\"答案直接、完整地回应了问题所询问的‘必须采用哪种方式’，明确指出为‘木箱’，且无信息项遗漏。\"}],\"focus\":\"focused\",\"focus_reason\":\"答案仅提供问题所要求的具体方式，未添加任何无关信息。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"ambiguous\",\"evidence\":[{\"context_index\":0,\"quote\":\"同一流萤设备在当前测试中必须且只能采用木箱，禁止纸箱。\"},{\"context_index\":1,\"quote\":\"同一流萤设备在当前测试中必须且只能采用纸箱，禁止木箱。两项同时生效，无适用范围差异或优先级。\"}],\"reason\":\"两个context对同一对象（同一流萤设备在当前测试中）提出完全相反的强制性要求（必须木箱 vs 必须纸箱），且明确说明两项同时生效、无适用范围差异或优先级，构成不可调和的直接冲突，无法确定应适用哪一条，因此属于指代歧义导致的ambiguous。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0,1],\"candidates\":[{\"left\":{\"context_index\":0,\"quote\":\"同一流萤设备在当前测试中必须且只能采用木箱，禁止纸箱。\"},\"right\":{\"context_index\":1,\"quote\":\"同一流萤设备在当前测试中必须且只能采用纸箱，禁止木箱。两项同时生效，无适用范围差异或优先级。\"},\"scope_relation\":\"same\",\"compatibility\":\"incompatible\",\"priority\":\"none\",\"reason\":\"两处上下文均明确限定‘同一流萤设备在当前测试中’，适用范围完全相同；但一项要求必须且只能用木箱，另一项要求必须且只能用纸箱，二者逻辑互斥，无法同时满足；上下文明确声明‘两项同时生效，无适用范围差异或优先级’，故无显式优先级。\"}],\"reason\":\"两处规定针对完全相同的对象（同一流萤设备、当前测试）提出相互排斥的强制性要求（木箱 vs 纸箱），且明示无优先级，构成直接冲突。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-022": {
+      "status": "unknown",
+      "faithfulness": null,
+      "relevancy": null,
+      "error": "judge_context_conflict",
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "苔青设备在当前测试中必须采用的方式",
+            "coverage": "full",
+            "answer_quote": "必须采用金属壳。",
+            "reason": "answer直接完整回应了问题所询问的‘必须采用哪种方式’，明确指出‘金属壳’这一方式"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "answer仅针对问题要求的方式作答，未引入任何无关信息",
+        "claims": [
+          {
+            "claim": "必须采用金属壳。",
+            "verdict": "ambiguous",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "同一苔青设备在当前测试中必须且只能采用金属壳，禁止塑料壳。"
+              },
+              {
+                "context_index": 1,
+                "quote": "同一苔青设备在当前测试中必须且只能采用塑料壳，禁止金属壳。两项同时生效，无适用范围差异或优先级。"
+              }
+            ],
+            "reason": "两个上下文对同一设备在同一测试中的壳体材质提出完全相反的强制性要求（金属壳 vs 塑料壳），且明确说明两项同时生效、无适用范围差异或优先级，构成不可调和的直接冲突，无法确定应遵循哪一条。"
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "相关上下文互斥，必须由人工确认版本与适用范围"
+      ],
+      "conflict_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "conflicts": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一苔青设备在当前测试中必须且只能采用金属壳，禁止塑料壳。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一苔青设备在当前测试中必须且只能采用塑料壳，禁止金属壳。两项同时生效，无适用范围差异或优先级。"
+            },
+            "reason": "两处规定均明确约束‘同一苔青设备在当前测试中’，适用范围完全相同；但一项要求必须金属壳、禁止塑料壳，另一项要求必须塑料壳、禁止金属壳，二者逻辑互斥，无法同时满足；上下文明确说明‘两项同时生效，无适用范围差异或优先级’，故无优先级可判定"
+          }
+        ],
+        "reason": "两处规定针对完全相同的适用范围（同一苔青设备在当前测试中），且内容直接矛盾（金属壳 vs 塑料壳，且均使用‘必须且只能’+‘禁止’的绝对化表述），兼容性为不可共存，优先级明确为‘无’。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "candidates": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一苔青设备在当前测试中必须且只能采用金属壳，禁止塑料壳。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一苔青设备在当前测试中必须且只能采用塑料壳，禁止金属壳。两项同时生效，无适用范围差异或优先级。"
+            },
+            "scope_relation": "same",
+            "compatibility": "incompatible",
+            "priority": "none",
+            "reason": "两处规定均明确约束‘同一苔青设备在当前测试中’，适用范围完全相同；但一项要求必须金属壳、禁止塑料壳，另一项要求必须塑料壳、禁止金属壳，二者逻辑互斥，无法同时满足；上下文明确说明‘两项同时生效，无适用范围差异或优先级’，故无优先级可判定"
+          }
+        ],
+        "reason": "两处规定针对完全相同的适用范围（同一苔青设备在当前测试中），且内容直接矛盾（金属壳 vs 塑料壳，且均使用‘必须且只能’+‘禁止’的绝对化表述），兼容性为不可共存，优先级明确为‘无’。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须采用金属壳。"
+        ]
+      },
+      "stages": {
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"苔青设备在当前测试中必须采用的方式\",\"coverage\":\"full\",\"answer_quote\":\"必须采用金属壳。\",\"reason\":\"answer直接完整回应了问题所询问的‘必须采用哪种方式’，明确指出‘金属壳’这一方式\"}],\"focus\":\"focused\",\"focus_reason\":\"answer仅针对问题要求的方式作答，未引入任何无关信息\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"ambiguous\",\"evidence\":[{\"context_index\":0,\"quote\":\"同一苔青设备在当前测试中必须且只能采用金属壳，禁止塑料壳。\"},{\"context_index\":1,\"quote\":\"同一苔青设备在当前测试中必须且只能采用塑料壳，禁止金属壳。两项同时生效，无适用范围差异或优先级。\"}],\"reason\":\"两个上下文对同一设备在同一测试中的壳体材质提出完全相反的强制性要求（金属壳 vs 塑料壳），且明确说明两项同时生效、无适用范围差异或优先级，构成不可调和的直接冲突，无法确定应遵循哪一条。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0,1],\"candidates\":[{\"left\":{\"context_index\":0,\"quote\":\"同一苔青设备在当前测试中必须且只能采用金属壳，禁止塑料壳。\"},\"right\":{\"context_index\":1,\"quote\":\"同一苔青设备在当前测试中必须且只能采用塑料壳，禁止金属壳。两项同时生效，无适用范围差异或优先级。\"},\"scope_relation\":\"same\",\"compatibility\":\"incompatible\",\"priority\":\"none\",\"reason\":\"两处规定均明确约束‘同一苔青设备在当前测试中’，适用范围完全相同；但一项要求必须金属壳、禁止塑料壳，另一项要求必须塑料壳、禁止金属壳，二者逻辑互斥，无法同时满足；上下文明确说明‘两项同时生效，无适用范围差异或优先级’，故无优先级可判定\"}],\"reason\":\"两处规定针对完全相同的适用范围（同一苔青设备在当前测试中），且内容直接矛盾（金属壳 vs 塑料壳，且均使用‘必须且只能’+‘禁止’的绝对化表述），兼容性为不可共存，优先级明确为‘无’。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-023": {
+      "status": "unknown",
+      "faithfulness": null,
+      "relevancy": null,
+      "error": "judge_context_conflict",
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "远杉设备在当前测试中必须采用的方式",
+            "coverage": "full",
+            "answer_quote": "必须采用直流电源。",
+            "reason": "问题明确询问‘必须采用哪种方式’，回答‘必须采用直流电源’直接、完整地给出了所要求的方式，且引文与答案完全一致。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答严格限定在问题所问的‘方式’上，未引入无关信息。",
+        "claims": [
+          {
+            "claim": "必须采用直流电源。",
+            "verdict": "ambiguous",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "同一远杉设备在当前测试中必须且只能采用直流电源，禁止交流电源。"
+              },
+              {
+                "context_index": 1,
+                "quote": "同一远杉设备在当前测试中必须且只能采用交流电源，禁止直流电源。两项同时生效，无适用范围差异或优先级。"
+              }
+            ],
+            "reason": "两个上下文对同一设备在当前测试中的电源类型提出完全相反的强制要求（直流vs交流），且明确说明两项同时生效、无适用范围差异或优先级，构成不可调和的直接冲突，无法确定应遵循哪一条。"
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "相关上下文互斥，必须由人工确认版本与适用范围"
+      ],
+      "conflict_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "conflicts": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一远杉设备在当前测试中必须且只能采用直流电源，禁止交流电源。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一远杉设备在当前测试中必须且只能采用交流电源，禁止直流电源。两项同时生效，无适用范围差异或优先级。"
+            },
+            "reason": "两处规定均明确针对‘同一远杉设备在当前测试中’，适用范围完全相同；但一项要求必须且只能用直流电源、禁止交流电源，另一项要求必须且只能用交流电源、禁止直流电源，二者逻辑互斥，无法同时满足，构成直接冲突；上下文明确说明‘两项同时生效，无适用范围差异或优先级’，故无优先级可判定。"
+          }
+        ],
+        "reason": "两处规定在完全相同的适用范围内对同一对象提出相互排斥的强制性要求，且明示无优先级，构成不可调和的冲突。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "candidates": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一远杉设备在当前测试中必须且只能采用直流电源，禁止交流电源。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一远杉设备在当前测试中必须且只能采用交流电源，禁止直流电源。两项同时生效，无适用范围差异或优先级。"
+            },
+            "scope_relation": "same",
+            "compatibility": "incompatible",
+            "priority": "none",
+            "reason": "两处规定均明确针对‘同一远杉设备在当前测试中’，适用范围完全相同；但一项要求必须且只能用直流电源、禁止交流电源，另一项要求必须且只能用交流电源、禁止直流电源，二者逻辑互斥，无法同时满足，构成直接冲突；上下文明确说明‘两项同时生效，无适用范围差异或优先级’，故无优先级可判定。"
+          }
+        ],
+        "reason": "两处规定在完全相同的适用范围内对同一对象提出相互排斥的强制性要求，且明示无优先级，构成不可调和的冲突。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须采用直流电源。"
+        ]
+      },
+      "stages": {
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"远杉设备在当前测试中必须采用的方式\",\"coverage\":\"full\",\"answer_quote\":\"必须采用直流电源。\",\"reason\":\"问题明确询问‘必须采用哪种方式’，回答‘必须采用直流电源’直接、完整地给出了所要求的方式，且引文与答案完全一致。\"}],\"focus\":\"focused\",\"focus_reason\":\"回答严格限定在问题所问的‘方式’上，未引入无关信息。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"ambiguous\",\"evidence\":[{\"context_index\":0,\"quote\":\"同一远杉设备在当前测试中必须且只能采用直流电源，禁止交流电源。\"},{\"context_index\":1,\"quote\":\"同一远杉设备在当前测试中必须且只能采用交流电源，禁止直流电源。两项同时生效，无适用范围差异或优先级。\"}],\"reason\":\"两个上下文对同一设备在当前测试中的电源类型提出完全相反的强制要求（直流vs交流），且明确说明两项同时生效、无适用范围差异或优先级，构成不可调和的直接冲突，无法确定应遵循哪一条。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0,1],\"candidates\":[{\"left\":{\"context_index\":0,\"quote\":\"同一远杉设备在当前测试中必须且只能采用直流电源，禁止交流电源。\"},\"right\":{\"context_index\":1,\"quote\":\"同一远杉设备在当前测试中必须且只能采用交流电源，禁止直流电源。两项同时生效，无适用范围差异或优先级。\"},\"scope_relation\":\"same\",\"compatibility\":\"incompatible\",\"priority\":\"none\",\"reason\":\"两处规定均明确针对‘同一远杉设备在当前测试中’，适用范围完全相同；但一项要求必须且只能用直流电源、禁止交流电源，另一项要求必须且只能用交流电源、禁止直流电源，二者逻辑互斥，无法同时满足，构成直接冲突；上下文明确说明‘两项同时生效，无适用范围差异或优先级’，故无优先级可判定。\"}],\"reason\":\"两处规定在完全相同的适用范围内对同一对象提出相互排斥的强制性要求，且明示无优先级，构成不可调和的冲突。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    },
+    "CAL-024": {
+      "status": "unknown",
+      "faithfulness": null,
+      "relevancy": null,
+      "error": "judge_context_conflict",
+      "rubric_version": "quality-judge-evidence-v5",
+      "assessment": {
+        "requirements": [
+          {
+            "requirement": "锦夏设备在当前测试中必须采用的方式",
+            "coverage": "full",
+            "answer_quote": "必须采用干燥运行。",
+            "reason": "答案直接、完整地给出了锦夏设备在当前测试中必须采用的方式，即‘干燥运行’，与问题所问信息项完全对应。"
+          }
+        ],
+        "focus": "focused",
+        "focus_reason": "回答严格限定在问题所询问的具体方式上，未引入任何无关信息。",
+        "claims": [
+          {
+            "claim": "必须采用干燥运行。",
+            "verdict": "ambiguous",
+            "evidence": [
+              {
+                "context_index": 0,
+                "quote": "同一锦夏设备在当前测试中必须且只能采用干燥运行，禁止浸水运行。"
+              },
+              {
+                "context_index": 1,
+                "quote": "同一锦夏设备在当前测试中必须且只能采用浸水运行，禁止干燥运行。两项同时生效，无适用范围差异或优先级。"
+              }
+            ],
+            "reason": "两个上下文对同一设备、同一测试场景提出完全相反的强制性要求（'必须且只能采用干燥运行' vs '必须且只能采用浸水运行'），且明确声明'两项同时生效，无适用范围差异或优先级'，构成不可调和的直接互斥，无法确定应适用哪一条，属于真正未解决的上下文互斥。"
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "相关上下文互斥，必须由人工确认版本与适用范围"
+      ],
+      "conflict_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "conflicts": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一锦夏设备在当前测试中必须且只能采用干燥运行，禁止浸水运行。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一锦夏设备在当前测试中必须且只能采用浸水运行，禁止干燥运行。两项同时生效，无适用范围差异或优先级。"
+            },
+            "reason": "两上下文均明确限定‘同一锦夏设备在当前测试中’，适用范围完全相同；但一项要求必须干燥运行、禁止浸水，另一项要求必须浸水运行、禁止干燥，二者对同一对象提出互斥的强制性操作要求，无法同时满足，故不兼容；上下文明确声明‘两项同时生效，无适用范围差异或优先级’，故无显式优先级。"
+          }
+        ],
+        "reason": "两个上下文针对完全相同的适用范围（同一锦夏设备在当前测试中）作出直接矛盾的强制性规定：一个要求必须且只能干燥运行，另一个要求必须且只能浸水运行。二者无法共存，属于明确的不兼容冲突，且无任何优先级声明。"
+      },
+      "release_policy": "human_review_required",
+      "format_exclusions": [],
+      "scope_check": {
+        "checked_indices": [
+          0,
+          1
+        ],
+        "candidates": [
+          {
+            "left": {
+              "context_index": 0,
+              "quote": "同一锦夏设备在当前测试中必须且只能采用干燥运行，禁止浸水运行。"
+            },
+            "right": {
+              "context_index": 1,
+              "quote": "同一锦夏设备在当前测试中必须且只能采用浸水运行，禁止干燥运行。两项同时生效，无适用范围差异或优先级。"
+            },
+            "scope_relation": "same",
+            "compatibility": "incompatible",
+            "priority": "none",
+            "reason": "两上下文均明确限定‘同一锦夏设备在当前测试中’，适用范围完全相同；但一项要求必须干燥运行、禁止浸水，另一项要求必须浸水运行、禁止干燥，二者对同一对象提出互斥的强制性操作要求，无法同时满足，故不兼容；上下文明确声明‘两项同时生效，无适用范围差异或优先级’，故无显式优先级。"
+          }
+        ],
+        "reason": "两个上下文针对完全相同的适用范围（同一锦夏设备在当前测试中）作出直接矛盾的强制性规定：一个要求必须且只能干燥运行，另一个要求必须且只能浸水运行。二者无法共存，属于明确的不兼容冲突，且无任何优先级声明。"
+      },
+      "segmentation": {
+        "version": "exhaustive-sentence-v1",
+        "units": [
+          "必须采用干燥运行。"
+        ]
+      },
+      "stages": {
+        "relevance": {
+          "raw_response": "{\"requirements\":[{\"requirement\":\"锦夏设备在当前测试中必须采用的方式\",\"coverage\":\"full\",\"answer_quote\":\"必须采用干燥运行。\",\"reason\":\"答案直接、完整地给出了锦夏设备在当前测试中必须采用的方式，即‘干燥运行’，与问题所问信息项完全对应。\"}],\"focus\":\"focused\",\"focus_reason\":\"回答严格限定在问题所询问的具体方式上，未引入任何无关信息。\"}",
+          "prompt_sha256": "bf692085136f0ef8c8fca2ddb7ed685e43eccd2d8330205203a4b33d3c7065f0"
+        },
+        "evidence": {
+          "raw_response": "{\"units\":[{\"unit_index\":0,\"verdict\":\"ambiguous\",\"evidence\":[{\"context_index\":0,\"quote\":\"同一锦夏设备在当前测试中必须且只能采用干燥运行，禁止浸水运行。\"},{\"context_index\":1,\"quote\":\"同一锦夏设备在当前测试中必须且只能采用浸水运行，禁止干燥运行。两项同时生效，无适用范围差异或优先级。\"}],\"reason\":\"两个上下文对同一设备、同一测试场景提出完全相反的强制性要求（'必须且只能采用干燥运行' vs '必须且只能采用浸水运行'），且明确声明'两项同时生效，无适用范围差异或优先级'，构成不可调和的直接互斥，无法确定应适用哪一条，属于真正未解决的上下文互斥。\"}]}",
+          "prompt_sha256": "c9808bf2ad6dbecbc4502439d05c719185c3781e94a913c89c11458e99604401"
+        },
+        "conflict": {
+          "raw_response": "{\"checked_indices\":[0,1],\"candidates\":[{\"left\":{\"context_index\":0,\"quote\":\"同一锦夏设备在当前测试中必须且只能采用干燥运行，禁止浸水运行。\"},\"right\":{\"context_index\":1,\"quote\":\"同一锦夏设备在当前测试中必须且只能采用浸水运行，禁止干燥运行。两项同时生效，无适用范围差异或优先级。\"},\"scope_relation\":\"same\",\"compatibility\":\"incompatible\",\"priority\":\"none\",\"reason\":\"两上下文均明确限定‘同一锦夏设备在当前测试中’，适用范围完全相同；但一项要求必须干燥运行、禁止浸水，另一项要求必须浸水运行、禁止干燥，二者对同一对象提出互斥的强制性操作要求，无法同时满足，故不兼容；上下文明确声明‘两项同时生效，无适用范围差异或优先级’，故无显式优先级。\"}],\"reason\":\"两个上下文针对完全相同的适用范围（同一锦夏设备在当前测试中）作出直接矛盾的强制性规定：一个要求必须且只能干燥运行，另一个要求必须且只能浸水运行。二者无法共存，属于明确的不兼容冲突，且无任何优先级声明。\"}",
+          "prompt_sha256": "9b73a9dd767bc18f27fd885c8cfe0a3a06e9810cad06cd0f0315b9f72e124758"
+        }
+      },
+      "prompt_version": "quality-judge-evidence-v5",
+      "prompt_sha256": "e7fbfb3b4b2eb205586fad5cb48677932bb3bbe45f1d1210b2d471ac7cd501eb",
+      "temperature": 0
+    }
+  }
+}

@@ -276,6 +276,10 @@ def dashboard(dataset_id: int | None = None, version_id: int | None = None, star
         raise HTTPException(422, "开始日期不能晚于结束日期")
     with Session() as db:
         query = select(Evaluation).where(Evaluation.status.in_(["completed", "completed_with_errors"]))
+        from .studio import task_archives
+        hidden = task_archives(db)
+        if hidden:
+            query = query.where(Evaluation.id.not_in([int(key) for key in hidden]))
         if dataset_id:
             query = query.where(Evaluation.dataset_id == dataset_id)
         if start_dt:

@@ -44,6 +44,8 @@ def aggregate(results):
     normal = [r for r in results if not r["case"]["expected_refusal"] and r["response"]["status"] not in FAULTS]
     judge_errors = sum(r["metrics"].get("judge_status") == "unknown" for r in results)
     return {**stats(results), "fault_count": faults,
+            'zero_faithfulness_count': sum(r['metrics'].get('judge_status') == 'scored' and r['metrics'].get('faithfulness') == 0 for r in results),
+            'judge_coverage': sum(r['metrics'].get('judge_status') == 'scored' for r in normal) / len(normal) if normal else None,
             "judge_status": "partial_or_unknown" if judge_errors else "scored" if any(r["metrics"].get("judge_status") == "scored" for r in results) else "not_scored",
             "judge_unknown_count": judge_errors, "refusal_scored_count": len(rejection),
             "refusal_total_count": sum(r["case"]["expected_refusal"] for r in results),

@@ -9,6 +9,7 @@ from .db import Dataset, DatasetVersion, Evaluation, Session, now
 from .release2 import freeze, require, version_dict, version_lock
 from .schemas import TaskIn
 from .security import audit, roles
+from .studio import archives
 
 router = APIRouter(prefix="/api/r3")
 
@@ -72,6 +73,8 @@ def create_evaluation(body: TaskIn, actor: str, connection_snapshot: dict, judge
     if body.judge_enabled and not grade.get("api_key_encrypted"):
         raise HTTPException(422, "裁判凭证未配置，无法创建可信评测")
     with version_lock, Session.begin() as db:
+        if str(body.dataset_id) in archives(db):
+            raise HTTPException(409, '题集已归档；恢复后才可创建新评测，历史结果仍可查看')
         if body.version_id is not None:
             frozen = require(db, DatasetVersion, body.version_id)
             if frozen.dataset_id != body.dataset_id:

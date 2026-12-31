@@ -4,7 +4,7 @@ import hashlib
 import json
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy import select
 
 from . import runner
@@ -262,3 +262,18 @@ def save_conclusion(experiment_id: int, body: ExperimentConclusionIn, user=Depen
     audit(user.username, "experiment.conclusion", str(experiment_id))
     with Session() as db:
         return experiment_dict(db, require(db, Experiment, experiment_id))
+
+
+@router.get("/{experiment_id}/report")
+def export_experiment(experiment_id: int, format: str = Query("docx", pattern="^(docx|json)$"), user=Depends(READ)):
+    with Session() as db:
+        report = experiment_dict(db, require(db, Experiment, experiment_id))
+        if report["status"] in {"queued", "running"}:
+            raise HTTPException(409, "实验尚未结束，请完成后导出对比报告。")
+    audit(user.username, "experiment.export", f"id={experiment_id};format={format}")
+    if format == "json":
+        return report
+    from .report import experiment_docx
+    return Response(experiment_docx(report),
+                    media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    headers={"Content-Disposition": f'attachment; filename="experiment-{experiment_id}.docx"'})

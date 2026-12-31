@@ -84,6 +84,21 @@ class Result(Base):
     payload: Mapped[dict] = mapped_column(JSON)
 
 
+class CalibrationRun(Base):
+    __tablename__ = 'calibration_runs'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    suite_id: Mapped[str] = mapped_column(String(80))
+    suite_digest: Mapped[str] = mapped_column(String(64))
+    mode: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(30), default='queued')
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
 class DatasetVersion(Base):
     """Append-only snapshots; deliberately no cascade to the editable dataset."""
     __tablename__ = "dataset_versions"

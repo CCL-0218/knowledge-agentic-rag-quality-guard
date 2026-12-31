@@ -10,7 +10,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node check-template.mjs && vite build",
     "preview": "vite preview"
   }
 }

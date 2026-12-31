@@ -20,6 +20,9 @@ services:
       - "127.0.0.1:8020:8020"
     environment:
       DATABASE_URL: mysql+pymysql://quality_guard:${MYSQL_PASSWORD}@mysql:3306/quality_guard?charset=utf8mb4
+      APP_ENV: production
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:?Set the service hostname}
+      CONFIG_ENCRYPTION_KEY: ${CONFIG_ENCRYPTION_KEY:?Use a Fernet key; preserve the existing key when migrating}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?Set administrator password of at least 10 characters}
       JWT_SECRET: ${JWT_SECRET:?Set a random JWT_SECRET of at least 32 characters}
     volumes:

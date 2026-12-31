@@ -78,6 +78,7 @@ def archive_search(
     task_status: str | None = Query(None, pattern="^(queued|running|completed|completed_with_errors|failed|interrupted)$"),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    newest_first: bool = False,
     user=Depends(READ),
 ):
     # Explicit validation through the shared contract model.
@@ -94,7 +95,8 @@ def archive_search(
             query = query.where(Evaluation.created_at <= end_dt)
         if task_status:
             query = query.where(Evaluation.status == task_status)
-        tasks = db.scalars(query.order_by(Evaluation.created_at, Evaluation.id)).all()
+        order = (Evaluation.created_at.desc(), Evaluation.id.desc()) if newest_first else (Evaluation.created_at, Evaluation.id)
+        tasks = db.scalars(query.order_by(*order)).all()
 
     items = [_summary(t) for t in tasks]
     if version_id:

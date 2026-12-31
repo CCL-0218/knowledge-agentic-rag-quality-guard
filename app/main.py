@@ -7,7 +7,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import httpx
-from fastapi import Depends, FastAPI, HTTPException, Query, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import delete, select
@@ -22,6 +23,11 @@ from .archive import router as archive_router
 from .r3_api import router as r3_router
 from .r3_experiments import router as frozen_evaluation_router
 from .release3 import router as release3_router, ensure_schema as ensure_share_schema
+from .workspace import router as workspace_router
+from .human_review import router as human_review_router
+from .calibration import router as calibration_router
+from .studio import router as studio_router, archives
+from . import deployment
 from .db import Audit, Base, Case, Dataset, DatasetVersion, Evaluation, Result, Session, Setting, User, engine, now, next_dataset_id
 from .report import docx_report
 from .schemas import CaseIn, ConfigIn, DatasetIn, Login, QueryIn, TaskIn, UserIn
@@ -35,7 +41,13 @@ READ = roles("admin", "engineer", "business")
 
 @asynccontextmanager
 async def lifespan(app):
+    deployment.validate_environment()
     Base.metadata.create_all(engine)
+    from .db import CalibrationRun
+    with Session.begin() as db:
+        for diagnostic in db.scalars(select(CalibrationRun).where(CalibrationRun.status.in_(['queued','running']))):
+            diagnostic.status='interrupted'
+            diagnostic.completed_at=now()
     ensure_schema(engine)
     ensure_share_schema()
     with Session.begin() as db:
@@ -57,7 +69,29 @@ async def lifespan(app):
         await scheduler.stop()
 
 
-app = FastAPI(title="质量卫士 Release 2", version="2.0.0", lifespan=lifespan)
+app = FastAPI(title="质量卫士 · 独立复核与评分可信度交付版", version="3.3.0", lifespan=lifespan)
+if deployment.production():
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[h.strip() for h in os.getenv('ALLOWED_HOSTS', '').split(',') if h.strip()])
+
+
+@app.middleware('http')
+async def deployment_headers(request: Request, call_next):
+    if deployment.production() and request.url.path == '/api/auth/login':
+        peer = request.client.host if request.client else 'unknown'
+        if not deployment.login_limiter.allow(peer):
+            return JSONResponse({'detail': '登录请求过多，请稍后重试'}, status_code=429, headers={'Retry-After': '60'})
+    response = await call_next(request)
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    if request.url.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
+app.include_router(workspace_router)
+app.include_router(human_review_router)
+app.include_router(calibration_router)
+app.include_router(studio_router)
 
 
 def get_or_404(db, model, id):
@@ -108,7 +142,8 @@ def task_dict(task):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "release": 2, "database": engine.dialect.name}
+    return {"status": "ok", "release": 3, "version": "3.3.0", "database": engine.dialect.name,
+            "release_policy": "human_review_required"}
 
 
 @app.post("/api/auth/login")
@@ -233,9 +268,12 @@ async def knowledge_chunks(document_id: str, user=Depends(ADMIN)):
 
 
 @app.get("/api/datasets")
-def datasets(user=Depends(EXECUTE)):
+def datasets(include_archived: bool = False, user=Depends(EXECUTE)):
     with Session() as db:
-        return [dataset_dict(db, x) for x in db.scalars(select(Dataset).order_by(Dataset.id.desc()))]
+        archived = archives(db)
+        return [{**dataset_dict(db, x), 'archived': str(x.id) in archived}
+                for x in db.scalars(select(Dataset).order_by(Dataset.id.desc()))
+                if include_archived or str(x.id) not in archived]
 
 
 @app.post("/api/datasets", status_code=201)
@@ -370,9 +408,12 @@ def task_add(body: TaskIn, user=Depends(EXECUTE)):
 
 
 @app.get("/api/evaluations")
-def tasks(user=Depends(READ)):
+def tasks(include_archived: bool = False, user=Depends(READ)):
     with Session() as db:
-        return [task_dict(t) for t in db.scalars(select(Evaluation).order_by(Evaluation.id.desc()))]
+        from .studio import task_archives
+        hidden = task_archives(db)
+        return [{**task_dict(t), 'archived': str(t.id) in hidden} for t in db.scalars(select(Evaluation).order_by(Evaluation.id.desc()))
+                if include_archived or str(t.id) not in hidden]
 
 
 @app.get("/api/evaluations/{id}")
@@ -381,17 +422,20 @@ def task_get(id: int, user=Depends(READ)):
         return task_dict(get_or_404(db, Evaluation, id))
 
 
-def report_data(id):
+def report_data(id, include_review=True):
     with Session() as db:
         task = get_or_404(db, Evaluation, id)
         result = task_dict(task)
         result["results"] = [{**r.payload, "result_id": r.id} for r in db.scalars(select(Result).where(Result.evaluation_id == id).order_by(Result.case_id))]
+        from .human_review import state as review_state
+        if include_review:
+            result['human_review'] = review_state(db, task)
     return result
 
 
 @app.get("/api/evaluations/{id}/results")
 def results(id: int, user=Depends(READ)):
-    return report_data(id)["results"]
+    return report_data(id, include_review=False)["results"]
 
 
 @app.get("/api/evaluations/{id}/report")

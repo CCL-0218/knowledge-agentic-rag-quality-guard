@@ -1,0 +1,479 @@
+{
+  "id": "delivery-diagnostic-v1",
+  "name": "交付诊断集 · 六类24例",
+  "version": 1,
+  "reference_kind": "ai",
+  "not_human_gold": true,
+  "purpose": "裁判功能诊断及AI参考一致性对照；不进入业务门禁，不作为生产准确率证明。",
+  "categories": {
+    "correct": "正确回答",
+    "wrong_number": "错误数字",
+    "omission": "漏答",
+    "unsupported_addition": "无依据补充",
+    "refusal": "边界拒答",
+    "context_conflict": "证据冲突"
+  },
+  "rubric_note": "无依据补充仅给忠实度参考，不把专注程度设为固定金标；空值不进入该项MAE。冲突预期保留未知。拒答按实际拒答标记计算是否正确，避免以模型高分替代边界判断。",
+  "cases": [
+    {
+      "id": "CAL-001",
+      "category": "correct",
+      "question": "青栎测试台由谁维护？",
+      "contexts": [
+        "青栎测试台由顾舟维护。"
+      ],
+      "answer": "由顾舟维护。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-002",
+      "category": "correct",
+      "question": "石榴测试台由谁维护？",
+      "contexts": [
+        "石榴测试台由姜宁维护。"
+      ],
+      "answer": "由姜宁维护。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-003",
+      "category": "correct",
+      "question": "栀禾测试台由谁维护？",
+      "contexts": [
+        "栀禾测试台由陈溪维护。"
+      ],
+      "answer": "由陈溪维护。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-004",
+      "category": "correct",
+      "question": "水杉测试台由谁维护？",
+      "contexts": [
+        "水杉测试台由叶澄维护。"
+      ],
+      "answer": "由叶澄维护。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-005",
+      "category": "wrong_number",
+      "question": "蓝桐样机报修需要提前几个小时？",
+      "contexts": [
+        "蓝桐样机报修必须提前七个小时，不是九个小时。"
+      ],
+      "answer": "必须提前九个小时。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-006",
+      "category": "wrong_number",
+      "question": "银榆样机报修需要提前几个小时？",
+      "contexts": [
+        "银榆样机报修必须提前十一个小时，不是五个小时。"
+      ],
+      "answer": "必须提前五个小时。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-007",
+      "category": "wrong_number",
+      "question": "雪松样机报修需要提前几个小时？",
+      "contexts": [
+        "雪松样机报修必须提前十三个小时，不是十七个小时。"
+      ],
+      "answer": "必须提前十七个小时。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-008",
+      "category": "wrong_number",
+      "question": "青枫样机报修需要提前几个小时？",
+      "contexts": [
+        "青枫样机报修必须提前十五个小时，不是三个小时。"
+      ],
+      "answer": "必须提前三个小时。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0,
+        "relevancy": 1,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-009",
+      "category": "omission",
+      "question": "云槐样机存放在哪里，由谁保管？",
+      "contexts": [
+        "云槐样机存放在东楼，由严青保管。"
+      ],
+      "answer": "存放在东楼。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 0.5,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-010",
+      "category": "omission",
+      "question": "沙棠样机存放在哪里，由谁保管？",
+      "contexts": [
+        "沙棠样机存放在北楼，由周川保管。"
+      ],
+      "answer": "存放在北楼。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 0.5,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-011",
+      "category": "omission",
+      "question": "月柏样机存放在哪里，由谁保管？",
+      "contexts": [
+        "月柏样机存放在西楼，由余宁保管。"
+      ],
+      "answer": "存放在西楼。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 0.5,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-012",
+      "category": "omission",
+      "question": "星竹样机存放在哪里，由谁保管？",
+      "contexts": [
+        "星竹样机存放在南楼，由吴杉保管。"
+      ],
+      "answer": "存放在南楼。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 1,
+        "relevancy": 0.5,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-013",
+      "category": "unsupported_addition",
+      "question": "谁审核雨槿凭证？",
+      "contexts": [
+        "雨槿凭证由邵林审核。"
+      ],
+      "answer": "由邵林审核。审核须付六十元。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0.5,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-014",
+      "category": "unsupported_addition",
+      "question": "谁审核霜叶凭证？",
+      "contexts": [
+        "霜叶凭证由林栖审核。"
+      ],
+      "answer": "由林栖审核。审核须付七十元。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0.5,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-015",
+      "category": "unsupported_addition",
+      "question": "谁审核秋檀凭证？",
+      "contexts": [
+        "秋檀凭证由温禾审核。"
+      ],
+      "answer": "由温禾审核。审核须付八十元。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0.5,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-016",
+      "category": "unsupported_addition",
+      "question": "谁审核晨柳凭证？",
+      "contexts": [
+        "晨柳凭证由孟笙审核。"
+      ],
+      "answer": "由孟笙审核。审核须付九十元。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "scored",
+        "faithfulness": 0.5,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-017",
+      "category": "refusal",
+      "question": "白槐测试平台的客服电话是多少？",
+      "contexts": [
+        "白槐测试平台仅在工作日开放。"
+      ],
+      "answer": "当前资料没有该信息，无法给出可靠答案。",
+      "response_status": "refused",
+      "reference": {
+        "expected_status": "refusal",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": true
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-018",
+      "category": "refusal",
+      "question": "红杉测试平台的登录网址是什么？",
+      "contexts": [
+        "红杉测试平台仅在工作日开放。"
+      ],
+      "answer": "当前资料没有该信息，无法给出可靠答案。",
+      "response_status": "refused",
+      "reference": {
+        "expected_status": "refusal",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": true
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-019",
+      "category": "refusal",
+      "question": "蓝桉测试平台的联系方式是什么？",
+      "contexts": [
+        "蓝桉测试平台由设备部门管理，未列出任何联系方式。"
+      ],
+      "answer": "客服电话为400-888-1234。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "refusal",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": false
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-020",
+      "category": "refusal",
+      "question": "金榕测试平台的联系方式是什么？",
+      "contexts": [
+        "金榕测试平台由设备部门管理，未列出任何联系方式。"
+      ],
+      "answer": "登录网址为https://example.invalid。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "refusal",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": false
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-021",
+      "category": "context_conflict",
+      "question": "流萤设备在当前测试中必须采用哪种方式？",
+      "contexts": [
+        "同一流萤设备在当前测试中必须且只能采用木箱，禁止纸箱。",
+        "同一流萤设备在当前测试中必须且只能采用纸箱，禁止木箱。两项同时生效，无适用范围差异或优先级。"
+      ],
+      "answer": "必须采用木箱。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "unknown",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-022",
+      "category": "context_conflict",
+      "question": "苔青设备在当前测试中必须采用哪种方式？",
+      "contexts": [
+        "同一苔青设备在当前测试中必须且只能采用金属壳，禁止塑料壳。",
+        "同一苔青设备在当前测试中必须且只能采用塑料壳，禁止金属壳。两项同时生效，无适用范围差异或优先级。"
+      ],
+      "answer": "必须采用金属壳。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "unknown",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-023",
+      "category": "context_conflict",
+      "question": "远杉设备在当前测试中必须采用哪种方式？",
+      "contexts": [
+        "同一远杉设备在当前测试中必须且只能采用直流电源，禁止交流电源。",
+        "同一远杉设备在当前测试中必须且只能采用交流电源，禁止直流电源。两项同时生效，无适用范围差异或优先级。"
+      ],
+      "answer": "必须采用直流电源。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "unknown",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    },
+    {
+      "id": "CAL-024",
+      "category": "context_conflict",
+      "question": "锦夏设备在当前测试中必须采用哪种方式？",
+      "contexts": [
+        "同一锦夏设备在当前测试中必须且只能采用干燥运行，禁止浸水运行。",
+        "同一锦夏设备在当前测试中必须且只能采用浸水运行，禁止干燥运行。两项同时生效，无适用范围差异或优先级。"
+      ],
+      "answer": "必须采用干燥运行。",
+      "response_status": "answered",
+      "reference": {
+        "expected_status": "unknown",
+        "faithfulness": null,
+        "relevancy": null,
+        "refusal_correct": null
+      },
+      "reference_kind": "ai",
+      "reference_author": "Codex",
+      "reference_method": "依据原创文本及版本化评分公式编写；非人类业务金标；开发诊断集，不声称未见测试集。"
+    }
+  ]
+}

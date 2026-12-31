@@ -7,6 +7,47 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 
+def experiment_docx(report):
+    """Export comparison and the saved human conclusion without private task snapshots."""
+    document = Document()
+    normal = document.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), "SimSun")
+    document.add_heading("质量卫士 · 参数调优对比与结论", 0)
+    document.add_paragraph(f"实验 #{report['id']}：{report['name']}；状态：{report['status']}。")
+    document.add_paragraph(f"对照变量：{report['variable']}；冻结版本摘要：{report['fairness']['dataset_version']}。")
+    document.add_paragraph("同一冻结题集、服务与裁判快照，每次只改变一个变量。未知值不计零分。")
+    if report['baseline'].get('source') == 'fixture':
+        document.add_paragraph("本实验使用离线教学回放，只验证流程，不代表真实参数收益。")
+    document.add_heading("基线与变体", 1)
+    metrics = ('recall', 'precision', 'faithfulness', 'relevancy')
+    fmt = lambda value: '未评分' if value is None else f'{value:.2%}'
+    table = document.add_table(rows=1, cols=8)
+    table.style = 'Table Grid'
+    for cell, title in zip(table.rows[0].cells, ('组别 / 任务', '参数值', *metrics, '检索/裁判有效数', '故障/未知数')):
+        cell.text = title
+    for point in [report['baseline'], *report['variants']]:
+        cells = table.add_row().cells
+        values = (f"{point.get('label')} / #{point['task_id']}", str(point['value']),
+                  *(fmt(point.get('metrics', {}).get(m)) for m in metrics),
+                  f"{point.get('scored_count', 0)}/{point.get('judge_scored_count', 0)}",
+                  f"{point.get('fault_count', 0)}/{point.get('judge_unknown_count', 0)}")
+        for cell, value in zip(cells, values):
+            cell.text = value
+    document.add_heading('相对基线差值', 1)
+    for delta in report['deltas']:
+        document.add_paragraph(delta['label'] + '：' + '；'.join(
+            f"{m}：" + ('未评分' if delta['metrics'][m] is None else f"{delta['metrics'][m] * 100:+.2f} 个百分点") for m in metrics))
+    document.add_heading('人工调优结论', 1)
+    conclusion = report.get('conclusion') or {}
+    for title, key in [('推荐配置', 'recommendation'), ('结论', 'conclusion'), ('适用限制', 'limitations'), ('保存人', 'saved_by'), ('保存时间', 'saved_at')]:
+        document.add_paragraph(f"{title}：{conclusion.get(key) or '尚未填写'}")
+    document.add_paragraph('推荐为人工保存的实验结论，需结合有效样本、故障、服务来源复核；不会自动改动问答系统参数。')
+    output = io.BytesIO()
+    document.save(output)
+    return output.getvalue()
+
+
 def docx_report(report):
     d = Document()
     section = d.sections[0]
@@ -43,9 +84,10 @@ def docx_report(report):
         value, thr = metrics.get(m), thresholds.get(m)
         cells[0].text = title
         cells[1].text = fmt(value)
-        cells[2].text = fmt(thr)
+        observing = m in gate.get('observation_metrics', [])
+        cells[2].text = '仅观察' if observing else fmt(thr)
         cells[3].text = str(denominators.get(m, 0))
-        cells[4].text = "未知" if value is None else ("低于阈值" if thr is not None and value < thr else "达标")
+        cells[4].text = '不参与准入' if observing else ("未知" if value is None else ("低于阈值" if thr is not None and value < thr else "达标"))
     d.add_paragraph(f"最低有效样本数：{gate.get('minimum_scored_samples') if gate.get('minimum_scored_samples') is not None else '无快照'}。判定说明：{'；'.join(gate.get('reasons') or [])}。")
     if gate.get("legacy"):
         d.add_paragraph("该任务为旧 R2 任务，创建时无门禁配置快照，因此显示未启用 / 旧版未评估，不补判历史结论。")
@@ -56,6 +98,19 @@ def docx_report(report):
     if snap.get("judge", {}).get("enabled"):
         j = snap["judge"]
         d.add_paragraph(f"裁判：{j.get('model')}；服务版本说明：{j.get('provider_revision')}；提示词：{j.get('prompt_version')}；temperature=0。固定参数不保证供应商返回严格确定。")
+    if report.get('human_review'):
+        human = report['human_review']
+        d.add_heading('人工评分复核（独立于机器门禁）', 1)
+        d.add_paragraph(f"状态：{human['status']}。{human['scope']}。")
+        for reason in human['blockers']:
+            d.add_paragraph('待处理：' + reason)
+        for item in human['items']:
+            assisted = item.get('ai_review')
+            if assisted:
+                d.add_paragraph(f"AI审核（不计人工放行）· 结果 #{item['result_id']}：{assisted['decision']}；记录账号：{assisted['reviewer']}；时间：{assisted['reviewed_at']}；忠实度：{assisted['faithfulness']}；相关性：{assisted['relevancy']}；依据：{assisted['reason']}")
+            review = item.get('review')
+            if review:
+                d.add_paragraph(f"结果 #{item['result_id']}：{review['decision']}；复核人：{review['reviewer']}；时间：{review['reviewed_at']}；人工忠实度：{review['faithfulness']}；人工相关性：{review['relevancy']}；依据：{review['reason']}")
     if snap["connection"]["mode"] == "fixture":
         d.add_paragraph("数据来源：第二组离线教学回放（local / extract），仅用于开发验证，不代表线上模型质量。")
     d.add_heading("数据与参数快照", 1)
@@ -92,6 +147,15 @@ def docx_report(report):
         for metric in ("faithfulness", "relevancy"):
             grade = item.get("judge", {}).get(metric)
             d.add_paragraph(f"{metric}：{fmt(metrics.get(metric))}；理由：{grade.get('reason') if grade else '未评分 / 不适用'}")
+        assessment = item.get("judge", {}).get("assessment")
+        if assessment:
+            d.add_paragraph("评分规则：" + item["judge"].get("rubric_version", "") + "；模型证据分类需人工复核，尚非人工校准后的准确率证明。")
+            for claim in assessment["claims"]:
+                d.add_paragraph(f"事实核验：{claim['claim']}；分类：{claim['verdict']}；说明：{claim['reason']}")
+                for evidence in claim["evidence"]:
+                    d.add_paragraph(f"上下文 #{evidence['context_index'] + 1} 原文：{evidence['quote']}")
+            for requirement in assessment["requirements"]:
+                d.add_paragraph(f"需求覆盖：{requirement['requirement']}；{requirement['coverage']}；回答引文：{requirement['answer_quote'] or '无'}；{requirement['reason']}")
         if case.get("history"):
             d.add_paragraph("对话上下文：" + json.dumps(case["history"], ensure_ascii=False))
         if case.get("rationale"):

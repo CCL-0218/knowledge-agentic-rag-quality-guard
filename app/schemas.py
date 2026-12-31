@@ -199,7 +199,7 @@ class JudgeConfigIn(Input):
     base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     api_key: str | None = Field(default=None, max_length=2000)
     model: str = Field(default="", max_length=200)
-    prompt_version: Literal["quality-judge-v1", "quality-judge-strict-v1"] = "quality-judge-v1"
+    prompt_version: Literal["quality-judge-v1", "quality-judge-strict-v1", "quality-judge-evidence-v2", "quality-judge-evidence-v3", "quality-judge-evidence-v4", "quality-judge-evidence-v5"] = "quality-judge-v1"
     provider_revision: str = Field(default="unverified", min_length=1, max_length=200)
     timeout_seconds: float = Field(default=30, ge=.1, le=120)
     max_tokens: int = Field(default=1500, ge=256, le=4000)
@@ -230,8 +230,11 @@ class AnnotationIn(Input):
 class GateConfigIn(Input):
     """R3 US21: four required metric thresholds, no implicit sample thresholds."""
     enabled: bool = False
+    policy: Literal['four_metric_v1', 'unified_v2'] = 'four_metric_v1'
     thresholds: dict[str, float] = Field(default_factory=dict)
     minimum_scored_samples: int = Field(default=1, ge=1, le=100000)
+    minimum_refusal_samples: int = Field(default=5, ge=1, le=10000)
+    refusal_correct_rate: float = Field(default=.95, ge=0, le=1, allow_inf_nan=False)
 
     @field_validator("thresholds")
     @classmethod
@@ -246,8 +249,10 @@ class GateConfigIn(Input):
     @model_validator(mode="after")
     def valid_metrics(self):
         required = {"recall", "precision", "faithfulness", "relevancy"}
+        if self.policy == 'unified_v2':
+            required.remove('precision')
         if self.enabled and set(self.thresholds) != required:
-            raise ValueError("门禁必须为四项指标分别设置阈值")
+            raise ValueError("门禁阈值须与政策一致：统一政策为召回/忠实度/相关性，历史政策包含精确率")
         return self
 
 
